@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HR윈도우솔루션 | 창호 교체 · KCC글라스 홈씨씨 공식파트너</title>
+<meta name="description" content="(주)HR윈도우솔루션 — KCC글라스 홈씨씨·LX 뷰프레임·바른샤시 공식파트너. 자체 공장 정품 창호를 서울·경기·인천 전 지역 당일 시공으로 완성합니다. 무료 방문견적 1533-9350" />
+
+<!-- 폰트: Pretendard(본문) + Archivo(라틴 라벨/숫자) -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+
+<style>
+/* ============ 디자인 토큰 ============ */
+:root{
+  --ink:#0E1B2A;        /* 본문 텍스트 */
+  --navy:#12335C;       /* 브랜드 딥블루 */
+  --blue:#1E5AA8;       /* 메인 브랜드 블루 (로고) */
+  --sky:#3E86D0;        /* 유리빛 블루 액센트 */
+  --glass:#E9F1F9;      /* 옅은 유리 틴트 */
+  --paper:#FAFCFE;      /* 배경 (쿨 화이트) */
+  --frame:#C6D3E1;      /* 알루미늄/창틀 라인 */
+  --frame-dk:#A7B8CA;
+  --metal:#5E7186;      /* 보조 텍스트 */
+  --sun:#E9A23B;        /* 채광(빛) 웜 액센트 — 아주 절제해서 */
+  --sun-soft:#F6D9A6;
+  --card:#FFFFFF;
+  --shadow: 0 1px 2px rgba(18,51,92,.06), 0 8px 30px rgba(18,51,92,.08);
+  --shadow-lg: 0 20px 60px rgba(18,51,92,.16);
+  --maxw:1180px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.lat{font-family:"Archivo",sans-serif}
+
+/* ============ 유틸 ============ */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.eyebrow{
+  font-family:"Archivo",sans-serif;font-weight:700;font-size:.72rem;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--blue);
+  display:inline-flex;align-items:center;gap:10px;
+}
+/* 시그니처: 창틀 코너 마커 (작은 네모 + 라인) */
+.eyebrow::before{
+  content:"";width:9px;height:9px;flex:none;
+  border:1.5px solid var(--blue);border-right:none;border-bottom:none;
+}
+.sec-head{max-width:640px;margin-bottom:52px}
+.sec-head h2{
+  font-size:clamp(1.9rem,3.6vw,2.9rem);font-weight:800;letter-spacing:-.02em;
+  line-height:1.15;margin:18px 0 14px;color:var(--navy);
+}
+.sec-head p{color:var(--metal);font-size:1.05rem}
+section{padding:clamp(72px,10vw,120px) 0;position:relative}
+
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  font-weight:700;font-size:.98rem;padding:15px 26px;border-radius:2px;
+  border:1.5px solid transparent;transition:.25s var(--ease);cursor:pointer;
+  white-space:nowrap;
+}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:var(--navy);transform:translateY(-2px);box-shadow:0 12px 26px rgba(30,90,168,.32)}
+.btn-ghost{background:transparent;color:var(--navy);border-color:var(--frame-dk)}
+.btn-ghost:hover{border-color:var(--navy);background:var(--glass)}
+.btn svg{width:17px;height:17px}
+
+/* ============ 헤더 ============ */
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(250,252,254,.82);backdrop-filter:blur(14px) saturate(1.4);
+  border-bottom:1px solid var(--frame);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+/* 로고 마크: 창틀 그리드를 형상화한 SVG */
+.logo-mark{width:34px;height:34px;flex:none}
+.brand-txt small{display:block;font-family:"Archivo";font-weight:700;font-size:.6rem;letter-spacing:.14em;color:var(--sky);text-transform:uppercase;line-height:1}
+.brand-txt b{font-size:1.12rem;line-height:1.1}
+.menu{display:flex;align-items:center;gap:34px}
+.menu a{font-weight:600;font-size:.96rem;color:var(--ink);position:relative;padding:4px 0}
+.menu a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;background:var(--blue);transition:width .3s var(--ease)}
+.menu a:hover::after{width:100%}
+.nav-cta{display:flex;align-items:center;gap:18px}
+.nav-phone{display:flex;flex-direction:column;line-height:1.05;text-align:right}
+.nav-phone span{font-size:.66rem;color:var(--metal);letter-spacing:.04em}
+.nav-phone b{font-family:"Archivo";font-size:1.18rem;color:var(--navy);letter-spacing:.01em}
+.hamb{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px}
+.hamb span{width:24px;height:2px;background:var(--navy);transition:.3s}
+
+/* ============ 히어로 ============ */
+.hero{padding:clamp(56px,8vw,96px) 0 clamp(64px,8vw,104px);position:relative;overflow:hidden}
+.hero::before{ /* 은은한 채광 글로우 */
+  content:"";position:absolute;top:-140px;right:-80px;width:520px;height:520px;
+  background:radial-gradient(circle,rgba(233,162,59,.16),transparent 62%);
+  pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero-copy h1{
+  font-size:clamp(2.3rem,5.4vw,4rem);font-weight:900;letter-spacing:-.035em;
+  line-height:1.08;color:var(--navy);margin:22px 0 20px;
+}
+.hero-copy h1 .hl{position:relative;white-space:nowrap;color:var(--blue)}
+.hero-copy h1 .hl::after{ /* 채광 밑줄 */
+  content:"";position:absolute;left:-2px;right:-2px;bottom:.08em;height:.16em;
+  background:linear-gradient(90deg,var(--sun-soft),var(--sun));z-index:-1;opacity:.7;
+}
+.hero-copy .lead{font-size:1.12rem;color:var(--metal);max-width:480px;margin-bottom:32px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.hero-note{margin-top:22px;font-size:.88rem;color:var(--metal);display:flex;align-items:center;gap:8px}
+.hero-note b{color:var(--navy)}
+
+/* 히어로 창(窓) 아트 — CSS로 그린 유리창 */
+.window-art{
+  position:relative;aspect-ratio:4/4.4;border-radius:4px;
+  background:linear-gradient(135deg,#dfeaf5,#c9dcef);
+  border:10px solid #fff;box-shadow:var(--shadow-lg);
+  padding:14px;isolation:isolate;
+}
+.window-art::after{ /* 창밖 채광 */
+  content:"";position:absolute;inset:14px;z-index:-1;border-radius:2px;
+  background:
+    radial-gradient(120% 90% at 78% 12%,rgba(246,217,166,.9),transparent 46%),
+    linear-gradient(180deg,#bcd6ee 0%,#a9c8e6 42%,#cfe0d6 74%,#e6efd8 100%);
+}
+.panes{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr 1fr;gap:10px;height:100%}
+.pane{
+  position:relative;overflow:hidden;border-radius:2px;
+  background:linear-gradient(150deg,rgba(255,255,255,.5),rgba(255,255,255,.06) 42%,rgba(120,170,215,.14));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.55);
+}
+.pane::before{ /* 유리 반사 스트릭 */
+  content:"";position:absolute;top:-20%;left:-30%;width:60%;height:160%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);
+  transform:rotate(18deg);
+}
+.win-badge{
+  position:absolute;left:-14px;bottom:28px;z-index:2;background:var(--navy);color:#fff;
+  padding:16px 20px;border-radius:3px;box-shadow:var(--shadow-lg);max-width:210px;
+}
+.win-badge .lat{font-size:1.7rem;font-weight:800;line-height:1;color:var(--sun-soft)}
+.win-badge p{font-size:.82rem;color:#cdddee;margin-top:5px}
+
+/* ============ 파트너 스트립 ============ */
+.partners{background:var(--navy);color:#fff;padding:30px 0}
+.partners .wrap{display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.partners .lbl{font-family:"Archivo";font-weight:700;font-size:.72rem;letter-spacing:.16em;color:#8fb4dc;text-transform:uppercase}
+.plist{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.pbadge{border:1px solid rgba(255,255,255,.24);border-radius:2px;padding:9px 16px;font-weight:700;font-size:.92rem}
+.pbadge.star{background:var(--sun);border-color:var(--sun);color:#3a2604;display:flex;align-items:center;gap:7px}
+.pbadge.star svg{width:15px;height:15px}
+
+/* ============ 스탯 ============ */
+.stats{background:var(--glass);border-block:1px solid var(--frame)}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:44px 26px;text-align:center;border-right:1px solid var(--frame)}
+.stat:last-child{border-right:none}
+.stat .num{font-family:"Archivo";font-weight:800;font-size:clamp(2.2rem,4.4vw,3.1rem);color:var(--blue);line-height:1;letter-spacing:-.01em}
+.stat .num sup{font-size:.5em;color:var(--sky);top:-.7em}
+.stat .cap{margin-top:10px;font-size:.92rem;color:var(--metal);font-weight:600}
+
+/* ============ ABOUT ============ */
+.feat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--frame);border:1px solid var(--frame);border-radius:4px;overflow:hidden}
+.feat{background:var(--card);padding:38px 34px;transition:.3s var(--ease)}
+.feat:hover{background:linear-gradient(180deg,#fff,var(--glass))}
+.feat .fi{width:46px;height:46px;display:grid;place-items:center;color:var(--blue);border:1.5px solid var(--frame);border-radius:3px;margin-bottom:20px}
+.feat .fi svg{width:24px;height:24px}
+.feat h3{font-size:1.22rem;font-weight:800;color:var(--navy);margin-bottom:9px;letter-spacing:-.01em}
+.feat p{color:var(--metal);font-size:.98rem}
+.feat .fnum{font-family:"Archivo";font-weight:700;font-size:.74rem;color:var(--frame-dk);letter-spacing:.1em;float:right}
+
+/* ============ PRODUCTS ============ */
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.prod{
+  background:var(--card);border:1px solid var(--frame);border-radius:4px;overflow:hidden;
+  transition:.35s var(--ease);
+}
+.prod:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:var(--sky)}
+.prod .pimg{aspect-ratio:16/10;position:relative;display:grid;place-items:center;overflow:hidden}
+.prod .pimg .grid-ov{position:absolute;inset:0;background-size:33.3% 50%;background-image:linear-gradient(rgba(255,255,255,.4) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.4) 1px,transparent 1px);}
+.prod .pimg .ptag{position:relative;z-index:2;font-family:"Archivo";font-weight:800;color:#fff;font-size:1rem;letter-spacing:.04em;text-shadow:0 1px 8px rgba(0,0,0,.25)}
+.prod:nth-child(1) .pimg{background:linear-gradient(135deg,#1e5aa8,#12335c)}
+.prod:nth-child(2) .pimg{background:linear-gradient(135deg,#2e7d5b,#14503a)}
+.prod:nth-child(3) .pimg{background:linear-gradient(135deg,#4a6274,#2a3946)}
+.prod:nth-child(4) .pimg{background:linear-gradient(135deg,#c98a2e,#8a5a16)}
+.prod .pbody{padding:24px 24px 28px}
+.prod .pbody .kicker{font-family:"Archivo";font-weight:700;font-size:.68rem;letter-spacing:.12em;color:var(--sky);text-transform:uppercase}
+.prod .pbody h3{font-size:1.28rem;font-weight:800;color:var(--navy);margin:6px 0 10px}
+.prod .pbody p{color:var(--metal);font-size:.95rem;margin-bottom:14px}
+.prod .pbody ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.prod .pbody li{font-size:.8rem;color:var(--navy);background:var(--glass);border:1px solid var(--frame);border-radius:2px;padding:4px 10px;font-weight:600}
+.prod-grid.four{grid-template-columns:repeat(4,1fr)}
+
+/* ============ WORKS / 시공사례 ============ */
+#works{background:linear-gradient(180deg,var(--paper),var(--glass))}
+.works-top{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px}
+.work-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:52px}
+.work{position:relative;border-radius:4px;overflow:hidden;aspect-ratio:1/1;box-shadow:var(--shadow);transition:.35s var(--ease)}
+.work:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.work .wbg{position:absolute;inset:0}
+.work .wgrid{position:absolute;inset:0;background-size:25% 33.3%;background-image:linear-gradient(rgba(255,255,255,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.18) 1px,transparent 1px)}
+.work .wshade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(10,27,42,.82))}
+.work .wtxt{position:absolute;left:0;right:0;bottom:0;padding:20px 18px;color:#fff;z-index:2}
+.work .region{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.04em;background:var(--sun);color:#3a2604;padding:3px 9px;border-radius:2px;margin-bottom:9px}
+.work .wtxt b{display:block;font-size:1rem;font-weight:700;line-height:1.35;letter-spacing:-.01em}
+.work .wtxt small{color:#a9c4de;font-size:.76rem;font-family:"Archivo"}
+.works-cta{text-align:center;margin-top:44px}
+
+/* ============ PROCESS ============ */
+.proc-list{display:grid;grid-template-columns:repeat(6,1fr);gap:0;border:1px solid var(--frame);border-radius:4px;overflow:hidden;background:var(--card)}
+.step{padding:34px 22px;border-right:1px solid var(--frame);position:relative;transition:.3s var(--ease)}
+.step:last-child{border-right:none}
+.step:hover{background:var(--glass)}
+.step .sn{font-family:"Archivo";font-weight:800;font-size:.8rem;color:#fff;background:var(--blue);width:30px;height:30px;display:grid;place-items:center;border-radius:2px;margin-bottom:18px}
+.step:last-child .sn{background:var(--sun);color:#3a2604}
+.step h4{font-size:1.05rem;font-weight:800;color:var(--navy);margin-bottom:6px;letter-spacing:-.01em}
+.step p{font-size:.85rem;color:var(--metal);line-height:1.5}
+
+/* ============ BRANCHES / 오시는길 ============ */
+#branches{background:var(--navy);color:#fff}
+#branches .eyebrow{color:var(--sun)}
+#branches .eyebrow::before{border-color:var(--sun)}
+#branches .sec-head h2{color:#fff}
+#branches .sec-head p{color:#a9c4de}
+.br-cols{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}
+.branch-list{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.branch{border:1px solid rgba(255,255,255,.16);border-radius:3px;padding:20px 22px;background:rgba(255,255,255,.03)}
+.branch .bt{font-weight:700;font-size:1.02rem;margin-bottom:5px;display:flex;align-items:center;gap:8px}
+.branch .bt svg{width:15px;height:15px;color:var(--sky)}
+.branch .bp{font-family:"Archivo";font-weight:700;font-size:1.14rem;color:var(--sun-soft)}
+.addr-block{border-top:1px solid rgba(255,255,255,.16);margin-top:20px;padding-top:22px;display:grid;gap:14px}
+.addr{display:flex;gap:14px;align-items:baseline}
+.addr .k{flex:none;width:118px;font-size:.82rem;color:var(--sky);font-weight:700}
+.addr .v{font-size:.92rem;color:#dbe8f4}
+
+/* ============ CONTACT / CTA ============ */
+#contact{background:
+  radial-gradient(70% 120% at 85% 0%,rgba(233,162,59,.1),transparent 55%),
+  var(--paper)}
+.contact-card{
+  background:var(--card);border:1px solid var(--frame);border-radius:6px;
+  box-shadow:var(--shadow-lg);display:grid;grid-template-columns:1fr 1fr;overflow:hidden;
+}
+.cc-left{padding:52px 46px;background:linear-gradient(160deg,var(--navy),#0d2645);color:#fff;position:relative}
+.cc-left .eyebrow{color:var(--sun)}
+.cc-left .eyebrow::before{border-color:var(--sun)}
+.cc-left h2{font-size:2rem;font-weight:800;letter-spacing:-.02em;margin:16px 0 14px;line-height:1.2}
+.cc-left p{color:#bcd2e8;font-size:1rem;margin-bottom:30px}
+.cc-phone{display:block;margin-bottom:18px}
+.cc-phone span{font-size:.78rem;color:#8fb4dc;letter-spacing:.05em}
+.cc-phone b{font-family:"Archivo";font-size:2.1rem;font-weight:800;color:#fff;letter-spacing:.01em;display:block;line-height:1.1}
+.cc-phone.sub b{font-size:1.35rem;color:var(--sun-soft)}
+.cc-right{padding:46px 44px}
+.cc-right h3{font-size:1.25rem;font-weight:800;color:var(--navy);margin-bottom:6px}
+.cc-right .cr-note{font-size:.9rem;color:var(--metal);margin-bottom:24px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:.82rem;font-weight:700;color:var(--navy);margin-bottom:7px}
+.field input,.field textarea,.field select{
+  width:100%;padding:13px 14px;border:1.5px solid var(--frame);border-radius:3px;
+  font-family:inherit;font-size:.95rem;color:var(--ink);background:var(--paper);transition:.2s
+}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(30,90,168,.12)}
+.field.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field.row>div{margin:0}
+.form-submit{width:100%;justify-content:center;margin-top:6px}
+.form-ok{display:none;background:var(--glass);border:1px solid var(--sky);border-radius:3px;padding:18px;color:var(--navy);font-weight:600;font-size:.92rem;text-align:center}
+
+/* ============ FOOTER ============ */
+footer{background:#0A1826;color:#8ea6bd;padding:60px 0 30px;font-size:.9rem}
+.foot-top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:38px;border-bottom:1px solid rgba(255,255,255,.1)}
+.foot-brand{display:flex;align-items:center;gap:12px;color:#fff;font-weight:800;margin-bottom:16px}
+.foot-brand .brand-txt b{color:#fff}
+.foot-col h5{color:#fff;font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-family:"Archivo";margin-bottom:16px}
+.foot-col a,.foot-col p{display:block;color:#8ea6bd;margin-bottom:9px;transition:.2s}
+.foot-col a:hover{color:var(--sun-soft)}
+.foot-bottom{padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:.82rem;color:#5f7893}
+.foot-bottom .lat{letter-spacing:.03em}
+
+/* ============ 스크롤 리빌 ============ */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* ============ 반응형 ============ */
+@media(max-width:960px){
+  .hero-grid{grid-template-columns:1fr;gap:44px}
+  .window-art{max-width:420px;margin:0 auto}
+  .br-cols{grid-template-columns:1fr;gap:36px}
+  .contact-card{grid-template-columns:1fr}
+  .prod-grid,.prod-grid.four{grid-template-columns:1fr 1fr}
+  .work-grid{grid-template-columns:1fr 1fr}
+  .proc-list{grid-template-columns:1fr 1fr 1fr}
+  .foot-top{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .menu,.nav-phone span{display:none}
+  .hamb{display:flex}
+  .menu.open{display:flex;position:absolute;top:74px;left:0;right:0;flex-direction:column;
+    background:var(--paper);border-bottom:1px solid var(--frame);padding:18px 24px;gap:18px;box-shadow:var(--shadow)}
+  .stat-grid{grid-template-columns:1fr 1fr}
+  .stat{border-bottom:1px solid var(--frame)}
+  .stat:nth-child(even){border-right:none}
+  .feat-grid{grid-template-columns:1fr}
+  .prod-grid,.prod-grid.four{grid-template-columns:1fr}
+  .work-grid{grid-template-columns:1fr 1fr}
+  .proc-list{grid-template-columns:1fr 1fr}
+  .step{border-bottom:1px solid var(--frame)}
+  .branch-list{grid-template-columns:1fr}
+  .foot-top{grid-template-columns:1fr}
+  .partners .wrap{justify-content:center;text-align:center}
+  .cc-left,.cc-right{padding:36px 26px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= 헤더 ================= -->
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home" aria-label="HR윈도우솔루션 홈">
+      <svg class="logo-mark" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+        <rect x="2" y="2" width="30" height="30" rx="2" stroke="#1E5AA8" stroke-width="2.4"/>
+        <path d="M17 2.5v29M2.5 17h29" stroke="#3E86D0" stroke-width="2.4"/>
+        <rect x="19.5" y="4.5" width="10" height="10" fill="#E9A23B" opacity=".9"/>
+      </svg>
+      <span class="brand-txt">
+        <small>HR Window Solution</small>
+        <b>에이치알윈도우솔루션</b>
+      </span>
+    </a>
+
+    <nav class="menu" id="menu">
+      <a href="#about">회사소개</a>
+      <a href="#products">취급제품</a>
+      <a href="#works">시공사례</a>
+      <a href="#process">시공과정</a>
+      <a href="#branches">지사안내</a>
+    </nav>
+
+    <div class="nav-cta">
+      <a class="nav-phone" href="tel:1533-9350">
+        <span>대표 · 무료 방문견적</span>
+        <b class="lat">1533-9350</b>
+      </a>
+      <a href="#contact" class="btn btn-primary" style="padding:12px 20px">견적 문의</a>
+      <button class="hamb" id="hamb" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= 히어로 ================= -->
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div class="hero-copy reveal">
+      <span class="eyebrow">KCC글라스 홈씨씨 공식파트너 · 2025 상반기 최우수 파트너</span>
+      <h1>창(窓)이 바뀌면,<br><span class="hl">집이 달라집니다.</span></h1>
+      <p class="lead">
+        자체 공장에서 만든 <b style="color:var(--navy)">정품 창호</b>를,
+        서울·경기·인천 전 지역 <b style="color:var(--navy)">당일 시공</b>으로 완성합니다.
+        상담부터 A/S까지 HR윈도우솔루션이 끝까지 책임집니다.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 3h3l2 5-2.5 1.5a11 11 0 005.5 5.5L18 15l5 2v3a2 2 0 01-2 2A16 16 0 015 6.5 2 2 0 016.5 3z"/></svg>
+          무료 방문견적 신청
+        </a>
+        <a href="#works" class="btn btn-ghost">시공사례 보기</a>
+      </div>
+      <p class="hero-note">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="var(--sun)" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
+        <b>정품만 사용</b> · 당일 시공 · 사후 A/S 보장
+      </p>
+    </div>
+
+    <!-- CSS로 그린 유리창 아트 (실제 대표 시공사진으로 교체 가능) -->
+    <div class="window-art reveal" aria-hidden="true">
+      <div class="panes">
+        <div class="pane"></div><div class="pane"></div>
+        <div class="pane"></div><div class="pane"></div>
+        <div class="pane"></div><div class="pane"></div>
+      </div>
+      <div class="win-badge">
+        <div class="lat">181+</div>
+        <p>서울·경기·인천 누적 창호 교체 현장</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 파트너 스트립 ================= -->
+<div class="partners">
+  <div class="wrap">
+    <span class="lbl">Official Partner</span>
+    <div class="plist">
+      <span class="pbadge">KCC글라스 홈씨씨</span>
+      <span class="pbadge">LX 뷰프레임</span>
+      <span class="pbadge">바른샤시</span>
+      <span class="pbadge star">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .9-5 4.8 1.3 6.9L12 17.8 5.4 21.1 6.7 14.2 2 9.4l7-.9z"/></svg>
+        2025 상반기 KCC 최우수 파트너
+      </span>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 스탯 ================= -->
+<div class="stats">
+  <div class="wrap">
+    <div class="stat-grid">
+      <div class="stat reveal"><div class="num lat">181<sup>+</sup></div><div class="cap">누적 시공 현장</div></div>
+      <div class="stat reveal"><div class="num lat">4</div><div class="cap">수도권 직영 지사</div></div>
+      <div class="stat reveal"><div class="num lat">2</div><div class="cap">자체 생산 공장</div></div>
+      <div class="stat reveal"><div class="num lat">3</div><div class="cap">공식 브랜드 파트너</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">About Us</span>
+      <h2>왜 HR윈도우솔루션인가</h2>
+      <p>싼 창호가 좋은 창호는 아닙니다. 자재부터 시공, 사후관리까지 눈속임 없이 정직하게 완성합니다.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat reveal">
+        <span class="fnum lat">01</span>
+        <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>정품만 사용합니다</h3>
+        <p>KCC글라스·LX·바른샤시 정품 자재만 취급합니다. 롤러·보강대 같은 보이지 않는 부속까지 비품을 섞지 않습니다.</p>
+      </div>
+      <div class="feat reveal">
+        <span class="fnum lat">02</span>
+        <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L4 13h7l-1 9 9-11h-7l1-9z"/></svg></div>
+        <h3>철거부터 마무리까지 당일</h3>
+        <p>전문 시공팀이 철거·설치·마감을 하루 안에 끝냅니다. 현장 상황에 따라 일정을 미리 안내드립니다.</p>
+      </div>
+      <div class="feat reveal">
+        <span class="fnum lat">03</span>
+        <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9h18M9 4v16"/></svg></div>
+        <h3>자체 공장 2곳 직접 제작</h3>
+        <p>화성 압출·제조 공장과 창호·유리 제작 공장을 직접 운영해, 중간 마진 없이 합리적인 가격을 만듭니다.</p>
+      </div>
+      <div class="feat reveal">
+        <span class="fnum lat">04</span>
+        <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.5 8.5A9 9 0 103.5 12"/><path d="M3 4v5h5M9 13l2 2 4-4"/></svg></div>
+        <h3>끝까지 책임지는 A/S</h3>
+        <p>시공이 끝이 아닙니다. 제품을 사용하시는 한, 하자와 사후관리를 끝까지 책임지고 보장해 드립니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRODUCTS ================= -->
+<section id="products" style="background:linear-gradient(180deg,var(--glass),var(--paper))">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Products</span>
+      <h2>취급 제품</h2>
+      <p>단열·방음·기밀 성능이 검증된 국내 대표 브랜드 창호와 욕실 리뉴얼까지 한 곳에서.</p>
+    </div>
+    <div class="prod-grid four">
+      <article class="prod reveal">
+        <div class="pimg"><div class="grid-ov"></div><span class="ptag">KCC HOMECC</span></div>
+        <div class="pbody">
+          <span class="kicker">Homecc Window</span>
+          <h3>KCC 홈씨씨 윈도우</h3>
+          <p>홈씨씨 정품 창호. 신제품 <b>One Vilaz</b>까지, 발코니·시스템 창호 전 라인업을 시공합니다.</p>
+          <ul><li>고단열 로이유리</li><li>발코니·이중창</li><li>One Vilaz</li></ul>
+        </div>
+      </article>
+      <article class="prod reveal">
+        <div class="pimg"><div class="grid-ov"></div><span class="ptag">LX VIEWFRAME</span></div>
+        <div class="pbody">
+          <span class="kicker">LX Hausys</span>
+          <h3>LX 뷰프레임</h3>
+          <p>공식 대리점 시공. 슬림한 프레임과 넓은 유리면으로 채광과 조망을 극대화합니다.</p>
+          <ul><li>슬림 프레임</li><li>와이드 뷰</li><li>고성능 단열</li></ul>
+        </div>
+      </article>
+      <article class="prod reveal">
+        <div class="pimg"><div class="grid-ov"></div><span class="ptag">BAREUN</span></div>
+        <div class="pbody">
+          <span class="kicker">바른샤시</span>
+          <h3>바른샤시</h3>
+          <p>공식 대리점 시공. 합리적인 가격대에서 안정적인 품질을 원하는 현장에 적합합니다.</p>
+          <ul><li>가성비</li><li>아파트 교체</li><li>단독주택</li></ul>
+        </div>
+      </article>
+      <article class="prod reveal">
+        <div class="pimg"><div class="grid-ov"></div><span class="ptag">BATH RENEWAL</span></div>
+        <div class="pbody">
+          <span class="kicker">Homecc Bath</span>
+          <h3>욕실 리뉴얼</h3>
+          <p>KCC 홈씨씨 <b>더 뉴이지 바스</b>. 하루 만에 바뀌는 욕실, 창호와 함께 인테리어까지.</p>
+          <ul><li>더 뉴이지 바스</li><li>하루 시공</li><li>인테리어</li></ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WORKS / 시공사례 ================= -->
+<section id="works">
+  <div class="wrap">
+    <div class="works-top reveal">
+      <div class="sec-head" style="margin-bottom:0">
+        <span class="eyebrow">Portfolio</span>
+        <h2>시공 현장</h2>
+        <p>서울·경기·인천 아파트와 단독주택에서 완성한 실제 창호 교체 현장입니다.</p>
+      </div>
+      <a href="https://blog.naver.com/doochi7" target="_blank" rel="noopener" class="btn btn-ghost">
+        블로그에서 더 보기 (181+)
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg>
+      </a>
+    </div>
+
+    <div class="work-grid">
+      <!-- 실제 블로그 시공 현장 (대표 사진으로 교체하세요) -->
+      <a class="work reveal" href="https://blog.naver.com/doochi7" target="_blank" rel="noopener">
+        <div class="wbg" style="background:linear-gradient(150deg,#2a5a8f,#12335c)"></div>
+        <div class="wgrid"></div><div class="wshade"></div>
+        <div class="wtxt"><span class="region">노원구 공릉동</span><b>나홀로 아파트 창호 교체</b><small class="lat">Apartment</small></div>
+      </a>
+      <a class="work reveal" href="https://blog.naver.com/doochi7" target="_blank" rel="noopener">
+        <div class="wbg" style="background:linear-gradient(150deg,#3a6b52,#164a36)"></div>
+        <div class="wgrid"></div><div class="wshade"></div>
+        <div class="wtxt"><span class="region">경기 일산</span><b>정발산동 단독주택 · KCC 완성창</b><small class="lat">House</small></div>
+      </a>
+      <a class="work reveal" href="https://blog.naver.com/doochi7" target="_blank" rel="noopener">
+        <div class="wbg" style="background:linear-gradient(150deg,#4a6274,#243441)"></div>
+        <div class="wgrid"></div><div class="wshade"></div>
+        <div class="wtxt"><span class="region">강서구 염창동</span><b>벽산늘푸른 아파트 · KCC 프리미엄</b><small class="lat">Apartment</small></div>
+      </a>
+      <a class="work reveal" href="https://blog.naver.com/doochi7" target="_blank" rel="noopener">
+        <div class="wbg" style="background:linear-gradient(150deg,#8a6a2e,#5a4316)"></div>
+        <div class="wgrid"></div><div class="wshade"></div>
+        <div class="wtxt"><span class="region">강동구 천호동</span><b>동아하이빌 창호 교체</b><small class="lat">Apartment</small></div>
+      </a>
+      <a class="work reveal" href="https://blog.naver.com/doochi7" target="_blank" rel="noopener">
+        <div class="wbg" style="background:linear-gradient(150deg,#355b7a,#193a52)"></div>
+        <div class="wgrid"></div><div class="wshade"></div>
+        <div class="wtxt"><span class="region">안양 관양동</span><b>한가람삼성 아파트 창호 교체</b><small class="lat">Apartment</small></div>
+      </a>
+      <a class="work reveal" href="https://blog.naver.com/doochi7" target="_blank" rel="noopener">
+        <div class="wbg" style="background:linear-gradient(150deg,#4f6a4a,#2a3f28)"></div>
+        <div class="wgrid"></div><div class="wshade"></div>
+        <div class="wtxt"><span class="region">인천 당하지구</span><b>영남탑스빌 창호 교체</b><small class="lat">Apartment</small></div>
+      </a>
+      <a class="work reveal" href="https://blog.naver.com/doochi7" target="_blank" rel="noopener">
+        <div class="wbg" style="background:linear-gradient(150deg,#5a5f74,#2f3346)"></div>
+        <div class="wgrid"></div><div class="wshade"></div>
+        <div class="wtxt"><span class="region">남양주 화도읍</span><b>창현리 영남탑스빌 창호 교체</b><small class="lat">Apartment</small></div>
+      </a>
+      <a class="work reveal" href="https://blog.naver.com/doochi7" target="_blank" rel="noopener">
+        <div class="wbg" style="background:linear-gradient(150deg,#8a5a2e,#5a3a16)"></div>
+        <div class="wgrid"></div><div class="wshade"></div>
+        <div class="wtxt"><span class="region">영등포구</span><b>아파트 창호 교체 현장</b><small class="lat">Apartment</small></div>
+      </a>
+    </div>
+    <div class="works-cta reveal">
+      <a href="#contact" class="btn btn-primary">우리 집도 견적 받아보기</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section id="process" style="background:linear-gradient(180deg,var(--paper),var(--glass))">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Process</span>
+      <h2>시공 과정</h2>
+      <p>상담 신청부터 사후 A/S까지, 6단계로 투명하게 진행됩니다.</p>
+    </div>
+    <div class="proc-list">
+      <div class="step reveal"><div class="sn lat">1</div><h4>상담 신청</h4><p>전화 또는 온라인으로 상담을 신청합니다.</p></div>
+      <div class="step reveal"><div class="sn lat">2</div><h4>방문 견적</h4><p>현장을 방문해 실측하고 무료 견적을 드립니다.</p></div>
+      <div class="step reveal"><div class="sn lat">3</div><h4>계약·제작</h4><p>확정 후 자체 공장에서 정품 창호를 제작합니다.</p></div>
+      <div class="step reveal"><div class="sn lat">4</div><h4>기존 철거</h4><p>전문팀이 기존 창호를 안전하게 철거합니다.</p></div>
+      <div class="step reveal"><div class="sn lat">5</div><h4>설치 시공</h4><p>설치·실리콘 마감까지 당일 완성합니다.</p></div>
+      <div class="step reveal"><div class="sn lat">6</div><h4>마무리·A/S</h4><p>청소·검수 후 사후 A/S를 보장합니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BRANCHES ================= -->
+<section id="branches">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Branches & Location</span>
+      <h2>지사 안내 · 오시는 길</h2>
+      <p>수도권 4개 직영 지사와 자체 공장으로 빠르게 찾아뵙습니다.</p>
+    </div>
+    <div class="br-cols">
+      <div class="branch-list reveal">
+        <div class="branch"><div class="bt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.3 7-12a7 7 0 00-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>서울남부지사</div><div class="bp lat">1533-9350</div></div>
+        <div class="branch"><div class="bt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.3 7-12a7 7 0 00-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>서울북부·경기북부지사</div><div class="bp lat">1533-9350</div></div>
+        <div class="branch"><div class="bt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.3 7-12a7 7 0 00-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>경기남부지사</div><div class="bp lat">1533-9350</div></div>
+        <div class="branch"><div class="bt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.3 7-12a7 7 0 00-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>인천지사</div><div class="bp lat">1688-9452</div></div>
+      </div>
+      <div class="addr-block reveal">
+        <div class="addr"><span class="k">본사</span><span class="v">서울시 양천구 목동동로 222-13, 2F</span></div>
+        <div class="addr"><span class="k">홍보관</span><span class="v">경기도 김포시 양촌읍 누산리 460-12, 2F</span></div>
+        <div class="addr"><span class="k">제1공장 (압출·제조)</span><span class="v">경기도 화성시 마도면 청원산단3길 43</span></div>
+        <div class="addr"><span class="k">제2공장 (창호·유리)</span><span class="v">경기도 화성시 남양읍 북양리 400-6</span></div>
+        <div class="addr"><span class="k">대표번호</span><span class="v lat" style="font-weight:700">1533-9350 · 02-6338-0955 · 010-6561-3191</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT / CTA ================= -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-card reveal">
+      <div class="cc-left">
+        <span class="eyebrow">Free Estimate</span>
+        <h2>무료 방문견적,<br>지금 신청하세요.</h2>
+        <p>서울·경기·인천 전 지역 방문 실측 후 정확한 견적을 무료로 드립니다. 강요 없는 정직한 상담을 약속드립니다.</p>
+        <a class="cc-phone" href="tel:1533-9350">
+          <span>대표 전화</span>
+          <b class="lat">1533-9350</b>
+        </a>
+        <a class="cc-phone sub" href="tel:1688-9452">
+          <span>인천지사</span>
+          <b class="lat">1688-9452</b>
+        </a>
+      </div>
+      <div class="cc-right">
+        <h3>온라인 상담 신청</h3>
+        <p class="cr-note">아래 내용을 남겨주시면 담당자가 빠르게 연락드립니다.</p>
+        <form id="lead-form">
+          <div class="field">
+            <label for="lf-name">성함</label>
+            <input id="lf-name" name="name" type="text" placeholder="홍길동" required />
+          </div>
+          <div class="field row">
+            <div>
+              <label for="lf-phone">연락처</label>
+              <input id="lf-phone" name="phone" type="tel" placeholder="010-0000-0000" required />
+            </div>
+            <div>
+              <label for="lf-region">지역</label>
+              <select id="lf-region" name="region">
+                <option value="">선택</option>
+                <option>서울</option><option>경기북부</option><option>경기남부</option>
+                <option>인천</option><option>기타</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="lf-msg">문의 내용</label>
+            <textarea id="lf-msg" name="msg" rows="3" placeholder="예) 32평 아파트 거실·안방 창호 교체 문의합니다."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary form-submit">상담 신청하기</button>
+        </form>
+        <div class="form-ok" id="form-ok">
+          ✓ 신청이 준비되었습니다. 바로 전화로 상담하시려면 <a href="tel:1533-9350" style="color:var(--blue);font-weight:800">1533-9350</a> 으로 연락 주세요.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="foot-brand">
+          <svg class="logo-mark" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="30" height="30" rx="2" stroke="#3E86D0" stroke-width="2.4"/>
+            <path d="M17 2.5v29M2.5 17h29" stroke="#3E86D0" stroke-width="2.4"/>
+            <rect x="19.5" y="4.5" width="10" height="10" fill="#E9A23B" opacity=".9"/>
+          </svg>
+          <span class="brand-txt"><small style="color:var(--sky)">HR Window Solution</small><b>(주)HR윈도우솔루션</b></span>
+        </div>
+        <p style="max-width:340px">KCC글라스 홈씨씨·LX 뷰프레임·바른샤시 공식파트너.<br>정품 창호와 정직한 시공으로 새집처럼 완성합니다.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Contact</h5>
+        <a href="tel:1533-9350">대표 1533-9350</a>
+        <a href="tel:02-6338-0955">02-6338-0955</a>
+        <a href="tel:1688-9452">인천지사 1688-9452</a>
+        <a href="https://blog.naver.com/doochi7" target="_blank" rel="noopener">네이버 블로그 →</a>
+      </div>
+      <div class="foot-col">
+        <h5>Location</h5>
+        <p>본사 · 서울 양천구 목동동로 222-13</p>
+        <p>홍보관 · 김포 양촌읍 누산리 460-12</p>
+        <p>제1·2공장 · 경기 화성시</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 (주)HR윈도우솔루션. All rights reserved.</span>
+      <span class="lat">SEOUL · GYEONGGI · INCHEON</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* 모바일 메뉴 토글 */
+const hamb = document.getElementById('hamb');
+const menu = document.getElementById('menu');
+hamb.addEventListener('click', () => menu.classList.toggle('open'));
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+
+/* 스크롤 리빌 */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('in'), (i % 4) * 70);
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.14 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* 상담 폼 — 정보 전송 백엔드는 아직 없음. 제출 시 전화 안내 상태로 전환.
+   ※ 실제 접수를 받으려면 Google Apps Script / Google Form 웹훅으로 연결하면 됩니다. */
+const form = document.getElementById('lead-form');
+const ok = document.getElementById('form-ok');
+form.addEventListener('submit', (ev) => {
+  ev.preventDefault();
+  form.style.display = 'none';
+  ok.style.display = 'block';
+});
+</script>
+</body>
+</html>
