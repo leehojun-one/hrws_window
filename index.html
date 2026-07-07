@@ -3,307 +3,315 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>HR윈도우솔루션 | 프리미엄 창호 · KCC글라스 홈씨씨 공식파트너</title>
-<meta name="description" content="(주)HR윈도우솔루션 — KCC글라스 홈씨씨·LX 뷰프레임·바른샤시 공식파트너. 자체 공장 정품 창호를 서울·경기·인천 전 지역 당일 시공으로 완성합니다. 무료 방문견적 1533-9350" />
+<title>HR윈도우솔루션 | 창호교체 전문 · KCC글라스 홈씨씨 공식파트너</title>
+<meta name="description" content="(주)HR윈도우솔루션 — KCC글라스 홈씨씨·LX 뷰프레임·바른샤시 공식 정식대리점. 자체 공장 정품 창호를 서울·경기·인천 전 지역 당일 시공. 무료 방문견적 1533-9350" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
 
 <style>
 :root{
-  --paper:#FAF7F1;
-  --ivory:#F4F0E8;
-  --ivory-2:#ECE6DA;
-  --ink:#1A1712;
-  --navy:#0B1B2E;
-  --navy-2:#07131F;
-  --blue:#1C6CA8;
-  --gold:#A98545;
-  --gold-2:#C0A05C;
-  --gold-soft:#D8BF8E;
-  --line:#E0D8CB;
-  --line-d:rgba(216,191,142,.22);
-  --metal:#6B6357;
-  --metal-d:#A99E8B;
-  --card:#FFFFFF;
-  --shadow:0 1px 2px rgba(26,23,18,.05),0 14px 40px rgba(26,23,18,.09);
-  --shadow-lg:0 40px 90px rgba(11,27,46,.24);
-  --maxw:1240px;
-  --ease:cubic-bezier(.22,.61,.36,1);
+  --bg:#F2F0EC;--paper:#FBFAF8;--card:#FFFFFF;
+  --ink:#14130F;--ink-soft:#4A473F;--muted:#8B867B;
+  --line:#E4DFD6;--line-2:#D8D2C6;
+  --dark:#131210;--dark-2:#0B0A08;
+  --accent:#1C6CA8;--accent-soft:#EAF1F7;
+  --mono:'Space Mono',monospace;
+  --maxw:1280px;--ease:cubic-bezier(.16,.84,.44,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{
-  font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;
-  color:var(--ink);background:var(--ivory);line-height:1.75;
-  -webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative;
-}
-/* 미세 질감(그레인) — 럭셔리 촉감 */
-body::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.035;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body{font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
-.serif{font-family:"Noto Serif KR",serif}
-.corm{font-family:"Cormorant Garamond",serif}
+.mono{font-family:var(--mono)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 34px}
+section{padding:clamp(84px,11vw,150px) 0;position:relative}
 
-.wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px}
-section{padding:clamp(84px,11vw,148px) 0;position:relative}
+/* 스크롤 진행바 */
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:300;transition:width .1s linear}
 
-/* 에디토리얼 섹션 헤더 */
-.eyebrow{display:inline-flex;align-items:center;gap:15px;margin-bottom:26px}
-.eyebrow::before{content:"";width:44px;height:1px;background:var(--gold)}
-.eyebrow em{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:1.4rem;color:var(--gold);letter-spacing:.01em}
-.sec-head{max-width:700px;margin-bottom:66px}
-.sec-head h2{font-family:"Noto Serif KR",serif;font-size:clamp(2rem,4.1vw,3.1rem);font-weight:600;letter-spacing:-.01em;line-height:1.3;color:var(--navy);margin-bottom:20px}
-.sec-head h2 .thin{font-weight:400;color:var(--metal)}
-.sec-head p{color:var(--metal);font-size:1.1rem;font-weight:300;line-height:1.8}
+/* 공통 라벨/헤더 */
+.kicker{font-family:var(--mono);font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);display:inline-flex;align-items:center;gap:14px;margin-bottom:28px}
+.kicker::before{content:"";width:30px;height:1px;background:var(--ink);opacity:.45}
+.kicker.light{color:rgba(255,255,255,.55)}.kicker.light::before{background:#fff;opacity:.5}
+.sec-head{margin-bottom:64px}
+.sec-head.wide{display:grid;grid-template-columns:1fr auto;align-items:end;gap:30px}
+.sec-head h2{font-size:clamp(2.1rem,4.6vw,3.6rem);font-weight:800;letter-spacing:-.035em;line-height:1.08;color:var(--ink);max-width:16ch}
+.sec-head h2 .mut{color:var(--muted);font-weight:800}
+.sec-head p{color:var(--ink-soft);font-size:1.08rem;font-weight:400;max-width:52ch;margin-top:20px}
+.idx{font-family:var(--mono);font-size:.8rem;color:var(--muted);letter-spacing:.1em}
 
-.btn{display:inline-flex;align-items:center;gap:11px;font-weight:600;font-size:.98rem;padding:17px 34px;border:1px solid transparent;transition:.3s var(--ease);cursor:pointer;white-space:nowrap;letter-spacing:.01em}
-.btn svg{width:17px;height:17px}
-.btn-primary{background:var(--navy);color:#fff}
-.btn-primary:hover{background:var(--navy-2);transform:translateY(-2px);box-shadow:0 16px 34px rgba(11,27,46,.3)}
-.btn-gold{background:var(--gold);color:#231a09;font-weight:700}
-.btn-gold:hover{background:var(--gold-2);transform:translateY(-2px);box-shadow:0 16px 34px rgba(169,133,69,.4)}
-.btn-ghost{background:transparent;color:var(--navy);border-color:rgba(26,23,18,.28)}
-.btn-ghost:hover{border-color:var(--navy);background:rgba(11,27,46,.04)}
-.btn-ghost-d{background:transparent;color:var(--gold-soft);border-color:rgba(216,191,142,.4)}
-.btn-ghost-d:hover{border-color:var(--gold);background:rgba(216,191,142,.06)}
-
-/* 상단 유틸리티 바 */
-.topbar{background:var(--navy-2);color:var(--metal-d);font-size:.76rem;letter-spacing:.04em}
-.topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:38px}
-.topbar .corm{font-style:italic;color:var(--gold-soft);font-size:.95rem}
-.topbar .r{display:flex;gap:22px}
-.topbar .r span{display:flex;align-items:center;gap:6px}
-.topbar .r svg{width:12px;height:12px;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:12px;font-weight:600;font-size:.96rem;padding:17px 30px;border:1px solid transparent;transition:.35s var(--ease);cursor:pointer;white-space:nowrap}
+.btn svg{width:16px;height:16px;transition:.35s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+.btn-dark{background:var(--ink);color:#fff}.btn-dark:hover{background:#000}
+.btn-accent{background:var(--accent);color:#fff}.btn-accent:hover{background:#17588c}
+.btn-line{background:transparent;color:var(--ink);border-color:var(--line-2)}.btn-line:hover{border-color:var(--ink)}
+.btn-line-l{background:transparent;color:#fff;border-color:rgba(255,255,255,.28)}.btn-line-l:hover{border-color:#fff}
 
 /* 헤더 */
-header{position:sticky;top:0;z-index:100;background:rgba(244,240,232,.86);backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
-header::after{content:"";position:absolute;left:0;bottom:-1px;width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--gold) 28%,var(--gold) 72%,transparent);opacity:.45}
-.nav{display:flex;align-items:center;justify-content:space-between;height:86px}
-.brand img{height:40px;width:auto}
-.menu{display:flex;align-items:center;gap:40px}
-.menu a{font-weight:500;font-size:.96rem;color:var(--ink);position:relative;padding:6px 0}
-.menu a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold);transition:width .3s var(--ease)}
-.menu a:hover{color:var(--navy)}
-.menu a:hover::after{width:100%}
-.nav-cta{display:flex;align-items:center;gap:22px}
-.nav-phone{display:flex;flex-direction:column;line-height:1.1;text-align:right}
-.nav-phone span{font-family:"Cormorant Garamond";font-style:italic;font-size:.82rem;color:var(--metal)}
-.nav-phone b{font-family:"Cormorant Garamond";font-weight:600;font-size:1.4rem;color:var(--navy);letter-spacing:.01em}
+header{position:sticky;top:0;z-index:100;background:rgba(242,240,236,.8);backdrop-filter:blur(20px) saturate(1.3);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+.brand img{height:34px;width:auto}
+.menu{display:flex;align-items:center;gap:36px}
+.menu a{font-weight:500;font-size:.92rem;color:var(--ink-soft);transition:.2s}
+.menu a:hover{color:var(--ink)}
+.nav-cta{display:flex;align-items:center;gap:20px}
+.nav-phone{font-family:var(--mono);font-size:1.05rem;font-weight:700;color:var(--ink);letter-spacing:.02em}
 .hamb{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px}
-.hamb span{width:24px;height:1.5px;background:var(--navy);transition:.3s}
+.hamb span{width:24px;height:1.5px;background:var(--ink);transition:.3s}
 
 /* 히어로 */
-.hero{padding:clamp(64px,7vw,104px) 0 clamp(80px,9vw,124px);position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;top:-180px;right:-140px;width:600px;height:600px;background:radial-gradient(circle,rgba(169,133,69,.11),transparent 62%);pointer-events:none}
-.hero-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:70px;align-items:center}
-.hero-copy h1{font-family:"Noto Serif KR",serif;font-size:clamp(2.5rem,5.5vw,4.5rem);font-weight:600;letter-spacing:-.012em;line-height:1.28;color:var(--navy);margin:10px 0 28px}
-.hero-copy h1 .thin{font-weight:400}
-.hero-copy h1 .hl{position:relative;white-space:nowrap}
-.hero-copy h1 .hl::after{content:"";position:absolute;left:0;right:-2px;bottom:.02em;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold-soft));opacity:.9}
-.hero-copy .lead{font-size:1.15rem;color:var(--metal);max-width:500px;margin-bottom:38px;font-weight:300;line-height:1.85}
-.hero-copy .lead b{color:var(--navy);font-weight:600}
-.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
-.hero-note{margin-top:28px;font-size:.9rem;color:var(--metal);display:flex;align-items:center;gap:9px;font-weight:300}
-.hero-note b{color:var(--navy);font-weight:600}
+.hero{padding:clamp(50px,6vw,80px) 0 0}
+.hero-top{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:end;margin-bottom:56px}
+.hero h1{font-size:clamp(2.8rem,7vw,6rem);font-weight:800;letter-spacing:-.05em;line-height:.98;color:var(--ink)}
+.hero h1 .accent{color:var(--accent)}
+.hero-right{padding-bottom:8px}
+.hero-right p{font-size:1.12rem;color:var(--ink-soft);margin-bottom:26px;max-width:44ch}
+.hero-right p b{color:var(--ink);font-weight:600}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-media{position:relative;aspect-ratio:16/7;overflow:hidden;background:var(--line)}
+.hero-media img{width:100%;height:100%;object-fit:cover;animation:zoomin 1.6s var(--ease) both}
+@keyframes zoomin{from{transform:scale(1.12)}to{transform:scale(1)}}
+.hero-media .tag{position:absolute;left:28px;bottom:26px;font-family:var(--mono);font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:rgba(19,18,16,.55);backdrop-filter:blur(6px);padding:9px 16px}
+.hero-media .stat-float{position:absolute;right:0;top:0;background:var(--ink);color:#fff;padding:24px 30px;text-align:right}
+.hero-media .stat-float b{font-family:var(--mono);font-size:2.2rem;font-weight:700;line-height:1;display:block}
+.hero-media .stat-float span{font-size:.76rem;color:rgba(255,255,255,.6);letter-spacing:.04em}
 
-.frame-shot{position:relative;padding:16px;background:var(--paper);box-shadow:var(--shadow-lg)}
-.frame-shot::before{content:"";position:absolute;inset:7px;border:1px solid var(--gold);opacity:.5;pointer-events:none;z-index:3}
-.frame-shot .shot{position:relative;aspect-ratio:4/4.5;overflow:hidden;background:var(--ivory-2)}
-.frame-shot .shot img{width:100%;height:100%;object-fit:cover;filter:saturate(1.02) contrast(1.02)}
-.frame-shot .mullion{position:absolute;inset:0;z-index:2;pointer-events:none}
-.frame-shot .mullion::before,.frame-shot .mullion::after{content:"";position:absolute;background:rgba(255,255,255,.34)}
-.frame-shot .mullion::before{left:50%;top:0;bottom:0;width:1.5px;transform:translateX(-.75px)}
-.frame-shot .mullion::after{top:50%;left:0;right:0;height:1.5px;transform:translateY(-.75px)}
-.shot-cap{position:absolute;right:20px;bottom:-14px;z-index:4;font-family:"Cormorant Garamond";font-style:italic;font-size:1.05rem;color:var(--metal)}
-.shot-badge{position:absolute;left:-20px;top:34px;z-index:4;background:var(--navy);color:#fff;padding:22px 26px;box-shadow:var(--shadow-lg)}
-.shot-badge::before{content:"";position:absolute;inset:5px;border:1px solid rgba(216,191,142,.45)}
-.shot-badge .n{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:2.6rem;line-height:1;color:var(--gold-soft)}
-.shot-badge p{font-size:.78rem;color:#b9c6d4;margin-top:4px;font-weight:300;letter-spacing:.02em}
-
-/* 파트너 스트립 */
-.partners{background:var(--navy);color:#fff;padding:38px 0;position:relative}
-.partners::before,.partners::after{content:"";position:absolute;left:0;width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(216,191,142,.5),transparent)}
-.partners::before{top:0}.partners::after{bottom:0}
-.partners .wrap{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
-.partners .lbl{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.25rem;color:var(--gold-soft)}
-.plist{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.pbadge{border:1px solid rgba(255,255,255,.2);padding:11px 20px;font-weight:400;font-size:.92rem;letter-spacing:.02em;color:#e6ddce}
-.pbadge.star{border-color:var(--gold);color:var(--gold-soft);display:flex;align-items:center;gap:8px;font-weight:500}
-.pbadge.star svg{width:15px;height:15px;color:var(--gold)}
+/* 마퀴 신뢰바 */
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper);margin-top:64px}
+.mq-track{display:flex;width:max-content;animation:scroll 34s linear infinite}
+.mq-track:hover{animation-play-state:paused}
+.mq-track .grp{display:flex;align-items:center;padding:20px 0}
+.mq-track .grp span{font-family:var(--mono);font-size:.86rem;letter-spacing:.08em;color:var(--ink-soft);display:inline-flex;align-items:center;white-space:nowrap}
+.mq-track .grp span::after{content:"—";margin:0 34px;color:var(--line-2)}
+@keyframes scroll{to{transform:translateX(-50%)}}
 
 /* 스탯 */
-.stats{background:var(--ivory)}
-.stat-grid{display:grid;grid-template-columns:repeat(4,1fr)}
-.stat{padding:64px 30px;text-align:center;position:relative}
-.stat+.stat::before{content:"";position:absolute;left:0;top:24%;height:52%;width:1px;background:var(--line)}
-.stat .num{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(2.8rem,5.2vw,4.1rem);color:var(--navy);line-height:1}
-.stat .num sup{color:var(--gold);font-size:.42em;top:-1.1em}
-.stat .cap{margin-top:10px;font-size:.94rem;color:var(--metal);font-weight:400;letter-spacing:.02em}
+.stats{background:var(--bg)}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
+.stat{padding:52px 0;border-bottom:1px solid var(--line)}
+.stat .num{font-family:var(--mono);font-weight:700;font-size:clamp(2.6rem,5vw,3.8rem);color:var(--ink);line-height:1;letter-spacing:-.02em}
+.stat .num sup{color:var(--accent);font-size:.44em;top:-1em}
+.stat .cap{margin-top:12px;font-size:.94rem;color:var(--muted)}
+
+/* 견적 위젯 */
+#estimate{background:var(--dark);color:#fff}
+.est-wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.est-intro h2{font-size:clamp(2rem,4vw,3.2rem);font-weight:800;letter-spacing:-.04em;line-height:1.06;margin-bottom:22px}
+.est-intro h2 .accent{color:var(--accent)}
+.est-intro p{color:rgba(255,255,255,.62);margin-bottom:30px;max-width:42ch}
+.est-intro .est-call{font-family:var(--mono);font-size:1.5rem;font-weight:700;display:flex;align-items:center;gap:14px}
+.est-intro .est-call small{font-size:.72rem;letter-spacing:.16em;color:rgba(255,255,255,.5);font-weight:400}
+.est-card{background:var(--paper);color:var(--ink);padding:44px;min-height:420px;display:flex;flex-direction:column}
+.est-prog{display:flex;gap:6px;margin-bottom:30px}
+.est-prog i{flex:1;height:2px;background:var(--line);transition:.4s}
+.est-prog i.on{background:var(--accent)}
+.est-step-label{font-family:var(--mono);font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.est-q{font-size:1.5rem;font-weight:700;letter-spacing:-.02em;color:var(--ink);margin-bottom:26px;line-height:1.2}
+.est-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.est-opt{border:1px solid var(--line-2);background:var(--card);padding:17px 18px;font-size:1rem;font-weight:500;color:var(--ink);cursor:pointer;transition:.2s;text-align:left;display:flex;align-items:center;gap:11px}
+.est-opt:hover{border-color:var(--ink);transform:translateY(-1px)}
+.est-opt .dot{width:8px;height:8px;background:var(--accent);flex:none;border-radius:50%;opacity:.4;transition:.2s}
+.est-opt:hover .dot{opacity:1}
+.est-field{margin-bottom:16px}
+.est-field label{display:block;font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.est-field input{width:100%;padding:15px 16px;border:1px solid var(--line-2);font-family:inherit;font-size:.95rem;background:var(--card)}
+.est-field input:focus{outline:none;border-color:var(--accent)}
+.est-summary{border-left:2px solid var(--accent);padding:6px 0 6px 16px;margin-bottom:20px;font-size:.9rem;color:var(--muted)}
+.est-summary b{color:var(--ink)}
+.est-nav{margin-top:auto;display:flex;gap:14px;align-items:center;padding-top:24px}
+.est-back{background:none;border:none;color:var(--muted);font-size:.88rem;cursor:pointer;font-family:var(--mono);letter-spacing:.05em}
+.est-back:hover{color:var(--ink)}
+.est-done{text-align:center;padding:26px 0;margin:auto 0}
+.est-done .ico{width:60px;height:60px;background:var(--accent);display:grid;place-items:center;margin:0 auto 22px}
+.est-done .ico svg{width:28px;height:28px;color:#fff}
+.est-done h3{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;margin-bottom:10px}
+.est-done p{color:var(--muted);font-size:.95rem;margin-bottom:22px}
 
 /* ABOUT */
-#about{background:linear-gradient(180deg,var(--ivory),var(--paper))}
-.feat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
-.feat{background:var(--paper);padding:52px 48px;transition:.35s var(--ease);position:relative}
-.feat:hover{background:#fff}
-.feat .fnum{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.5rem;color:var(--gold);position:absolute;top:42px;right:48px}
-.feat .fi{width:52px;height:52px;display:grid;place-items:center;color:var(--gold);border:1px solid var(--gold);opacity:.9;margin-bottom:26px}
-.feat .fi svg{width:25px;height:25px}
-.feat h3{font-family:"Noto Serif KR",serif;font-size:1.35rem;font-weight:600;color:var(--navy);margin-bottom:12px;letter-spacing:-.01em}
-.feat p{color:var(--metal);font-size:1rem;font-weight:300;line-height:1.8}
+#about{background:var(--paper)}
+.feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
+.feat{padding:44px 30px 40px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);transition:.35s var(--ease)}
+.feat:last-child{border-right:none}
+.feat:hover{background:var(--card)}
+.feat .fnum{font-family:var(--mono);font-size:.78rem;color:var(--accent);letter-spacing:.1em;margin-bottom:28px;display:block}
+.feat .fi{width:44px;height:44px;display:grid;place-items:center;color:var(--ink);margin-bottom:22px}
+.feat .fi svg{width:30px;height:30px;stroke-width:1.3}
+.feat h3{font-size:1.22rem;font-weight:700;letter-spacing:-.02em;color:var(--ink);margin-bottom:12px}
+.feat p{color:var(--ink-soft);font-size:.95rem;font-weight:400;line-height:1.75}
 
 /* PRODUCTS */
-#products{background:var(--ivory-2)}
-.prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
-.prod{background:var(--paper);border:1px solid var(--line);overflow:hidden;transition:.4s var(--ease)}
-.prod:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:var(--gold)}
-.prod .pimg{aspect-ratio:16/12;position:relative;display:grid;place-items:center;overflow:hidden}
-.prod .pimg .grid-ov{position:absolute;inset:0;background-size:33.3% 50%;background-image:linear-gradient(rgba(216,191,142,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(216,191,142,.16) 1px,transparent 1px)}
-.prod .pimg .glow{position:absolute;top:-30%;right:-20%;width:70%;height:120%;background:radial-gradient(circle,rgba(216,191,142,.16),transparent 60%)}
-.prod .pimg .ptag{position:relative;z-index:2;font-family:"Cormorant Garamond";font-style:italic;font-weight:600;color:var(--gold-soft);font-size:1.2rem;letter-spacing:.02em}
-.prod:nth-child(1) .pimg{background:linear-gradient(140deg,#12314f,#0a1b2e)}
-.prod:nth-child(2) .pimg{background:linear-gradient(140deg,#1e3a3a,#0e2020)}
-.prod:nth-child(3) .pimg{background:linear-gradient(140deg,#3a4452,#20272f)}
-.prod:nth-child(4) .pimg{background:linear-gradient(140deg,#6b5330,#40311a)}
-.prod .pbody{padding:30px 28px 34px}
-.prod .kicker{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.08rem;color:var(--gold)}
-.prod h3{font-family:"Noto Serif KR",serif;font-size:1.3rem;font-weight:600;color:var(--navy);margin:3px 0 11px}
-.prod p{color:var(--metal);font-size:.95rem;font-weight:300;margin-bottom:17px;line-height:1.75}
-.prod p b{color:var(--navy);font-weight:600}
-.prod ul{list-style:none;display:flex;flex-wrap:wrap;gap:7px}
-.prod li{font-size:.79rem;color:var(--navy);border:1px solid var(--line);padding:5px 11px;font-weight:400}
+#products{background:var(--bg)}
+.prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.prod{background:var(--card);overflow:hidden;transition:.4s var(--ease);border:1px solid var(--line)}
+.prod:hover{transform:translateY(-6px);box-shadow:0 30px 60px rgba(20,19,15,.1)}
+.prod .pimg{aspect-ratio:1/1;position:relative;display:grid;place-items:end start;overflow:hidden;padding:22px}
+.prod .pimg .grid-ov{position:absolute;inset:0;background-size:33.3% 33.3%;background-image:linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px)}
+.prod .pimg .ptag{position:relative;z-index:2;font-family:var(--mono);font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+.prod:nth-child(1) .pimg{background:#1a3550}.prod:nth-child(2) .pimg{background:#1c3a34}
+.prod:nth-child(3) .pimg{background:#33383f}.prod:nth-child(4) .pimg{background:#5a4a35}
+.prod .pbody{padding:26px 24px 30px}
+.prod .kickerp{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.prod h3{font-size:1.24rem;font-weight:700;letter-spacing:-.02em;color:var(--ink);margin:8px 0 10px}
+.prod p{color:var(--ink-soft);font-size:.92rem;margin-bottom:16px;line-height:1.7}
+.prod p b{color:var(--ink);font-weight:600}
+.prod ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.prod li{font-family:var(--mono);font-size:.72rem;color:var(--ink-soft);border:1px solid var(--line);padding:5px 9px}
 
-/* WORKS — 다크 갤러리 */
-#works{background:var(--navy);color:#fff}
-#works .eyebrow em{color:var(--gold-soft)}
-#works .eyebrow::before{background:var(--gold)}
-#works .sec-head h2{color:#fff}
-#works .sec-head p{color:var(--metal-d)}
-.works-top{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px}
-.work-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:60px}
-.work{position:relative;overflow:hidden;aspect-ratio:1/1.08;box-shadow:0 20px 50px rgba(0,0,0,.35);transition:.4s var(--ease);border:1px solid rgba(216,191,142,.12)}
-.work:hover{transform:translateY(-5px);border-color:rgba(216,191,142,.4)}
-.work .wbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.work .wgrid{position:absolute;inset:0;background-size:25% 33.3%;background-image:linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px)}
-.work .wshade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 32%,rgba(4,10,18,.9))}
-.work .wtxt{position:absolute;left:0;right:0;bottom:0;padding:26px 24px;z-index:2}
-.work .region{display:inline-block;font-family:"Cormorant Garamond";font-style:italic;font-size:.95rem;color:var(--gold-soft);margin-bottom:9px}
-.work .wtxt b{display:block;font-family:"Noto Serif KR",serif;font-size:1.05rem;font-weight:500;line-height:1.45;color:#fff}
-.works-cta{text-align:center;margin-top:58px}
+/* 그린리모델링 */
+#green{background:var(--paper)}
+.green-card{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line)}
+.green-l{padding:64px 56px;background:var(--dark);color:#fff}
+.green-l h2{font-size:clamp(1.8rem,3.2vw,2.6rem);font-weight:800;letter-spacing:-.035em;line-height:1.12;margin-bottom:22px}
+.green-l p{color:rgba(255,255,255,.62);line-height:1.8;margin-bottom:14px}
+.green-l p b{color:#fff}
+.green-l .note{font-size:.82rem;color:rgba(255,255,255,.4);border-top:1px solid rgba(255,255,255,.14);padding-top:16px;margin-top:24px;font-family:var(--mono);line-height:1.7}
+.green-r{padding:56px 48px;background:var(--card);display:flex;flex-direction:column;justify-content:center;gap:26px}
+.green-pt{display:flex;gap:18px;align-items:flex-start}
+.green-pt .gi{font-family:var(--mono);font-size:.8rem;color:var(--accent);flex:none;padding-top:3px}
+.green-pt h4{font-size:1.08rem;font-weight:700;letter-spacing:-.01em;color:var(--ink);margin-bottom:4px}
+.green-pt p{font-size:.92rem;color:var(--ink-soft)}
+
+/* WORKS */
+#works{background:var(--dark);color:#fff}
+#works .sec-head h2{color:#fff}#works .sec-head h2 .mut{color:rgba(255,255,255,.4)}
+#works .sec-head p{color:rgba(255,255,255,.6)}
+.work-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:8px}
+.work{position:relative;overflow:hidden;aspect-ratio:3/4;transition:.4s var(--ease)}
+.work .wbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.work:hover .wbg{transform:scale(1.07)}
+.work .wshade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 38%,rgba(8,7,5,.9))}
+.work .wtxt{position:absolute;left:0;right:0;bottom:0;padding:24px 22px;z-index:2}
+.work .region{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:8px}
+.work .wtxt b{font-size:1rem;font-weight:600;line-height:1.4;color:#fff;letter-spacing:-.01em}
+.work .arw{position:absolute;top:18px;right:18px;width:34px;height:34px;border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;opacity:0;transform:translateY(-6px);transition:.35s var(--ease)}
+.work:hover .arw{opacity:1;transform:none}
+.work .arw svg{width:15px;height:15px;color:#fff}
+.works-cta{margin-top:46px}
+
+/* 후기 */
+#reviews{background:var(--bg)}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rev{background:var(--card);border:1px solid var(--line);padding:36px 34px;transition:.35s var(--ease)}
+.rev:hover{transform:translateY(-4px);box-shadow:0 24px 50px rgba(20,19,15,.08)}
+.rev .stars{font-family:var(--mono);color:var(--accent);font-size:.9rem;letter-spacing:2px;margin-bottom:18px}
+.rev .quote{font-size:1.1rem;color:var(--ink);line-height:1.65;margin-bottom:22px;font-weight:500;letter-spacing:-.01em}
+.rev .who{display:flex;align-items:center;gap:13px;border-top:1px solid var(--line);padding-top:20px}
+.rev .av{width:38px;height:38px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:.9rem;flex:none}
+.rev .who b{font-size:.9rem;color:var(--ink);display:block}
+.rev .who small{font-size:.78rem;color:var(--muted);font-family:var(--mono);letter-spacing:.03em}
+.rev-note{margin-top:36px;font-size:.92rem;color:var(--muted)}
+.rev-note a{color:var(--accent);font-weight:600}
 
 /* PROCESS */
-#process{background:var(--ivory)}
-.proc-list{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);background:var(--paper)}
-.step{padding:44px 26px;border-right:1px solid var(--line);transition:.3s var(--ease)}
-.step:last-child{border-right:none}
-.step:hover{background:#fff}
-.step .sn{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:2.2rem;color:var(--gold);line-height:1;margin-bottom:18px}
-.step h4{font-family:"Noto Serif KR",serif;font-size:1.1rem;font-weight:600;color:var(--navy);margin-bottom:8px}
-.step p{font-size:.86rem;color:var(--metal);line-height:1.6;font-weight:300}
+#process{background:var(--paper)}
+.proc-list{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line)}
+.step{padding:40px 22px 44px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);transition:.3s var(--ease)}
+.step:last-child{border-right:none}.step:hover{background:var(--card)}
+.step .sn{font-family:var(--mono);font-weight:700;font-size:.8rem;color:var(--accent);letter-spacing:.1em;margin-bottom:22px}
+.step h4{font-size:1.06rem;font-weight:700;letter-spacing:-.01em;color:var(--ink);margin-bottom:8px}
+.step p{font-size:.85rem;color:var(--ink-soft);line-height:1.6}
+
+/* FAQ */
+#faq{background:var(--bg)}
+.faq-list{border-top:1px solid var(--line-2)}
+.faq-item{border-bottom:1px solid var(--line-2)}
+.faq-item summary{list-style:none;cursor:pointer;padding:30px 4px;display:flex;align-items:center;gap:22px;font-size:1.15rem;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary .q{font-family:var(--mono);color:var(--accent);font-size:.85rem;flex:none;padding-top:2px}
+.faq-item summary .arw{margin-left:auto;width:22px;height:22px;flex:none;transition:.3s;color:var(--ink)}
+.faq-item[open] summary .arw{transform:rotate(45deg)}
+.faq-item .a{padding:0 4px 32px 52px;color:var(--ink-soft);font-size:1rem;line-height:1.8;max-width:75ch}
+.faq-item .a b{color:var(--ink);font-weight:600}
 
 /* BRANCHES */
-#branches{background:var(--navy-2);color:#fff}
-#branches .eyebrow em{color:var(--gold-soft)}
-#branches .eyebrow::before{background:var(--gold)}
-#branches .sec-head h2{color:#fff}
-#branches .sec-head p{color:var(--metal-d)}
-.br-cols{display:grid;grid-template-columns:1fr 1.06fr;gap:70px;align-items:start}
-.branch-list{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.branch{border:1px solid rgba(216,191,142,.18);padding:26px 26px;background:rgba(255,255,255,.02);transition:.3s var(--ease)}
-.branch:hover{border-color:rgba(216,191,142,.5);background:rgba(216,191,142,.04)}
-.branch .bt{font-weight:500;font-size:1.05rem;margin-bottom:9px;display:flex;align-items:center;gap:9px;color:#e6ddce}
-.branch .bt svg{width:15px;height:15px;color:var(--gold)}
-.branch .bp{font-family:"Cormorant Garamond";font-weight:600;font-size:1.35rem;color:var(--gold-soft)}
+#branches{background:var(--dark);color:#fff}
+#branches .sec-head h2{color:#fff}#branches .sec-head p{color:rgba(255,255,255,.6)}
+.br-cols{display:grid;grid-template-columns:1fr 1.05fr;gap:70px;align-items:start}
+.branch-list{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid rgba(255,255,255,.14)}
+.branch{padding:26px 4px;border-bottom:1px solid rgba(255,255,255,.14);border-right:1px solid rgba(255,255,255,.14)}
+.branch:nth-child(even){padding-left:26px}
+.branch:nth-child(odd){border-right:1px solid rgba(255,255,255,.14)}
+.branch .bt{font-weight:500;font-size:1rem;margin-bottom:8px;color:#fff}
+.branch .bp{font-family:var(--mono);font-weight:700;font-size:1.15rem;color:var(--accent)}
 .addr-block{display:grid}
-.addr{display:flex;gap:18px;align-items:baseline;padding:18px 0;border-bottom:1px solid rgba(216,191,142,.14)}
+.addr{display:flex;gap:20px;align-items:baseline;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.12)}
 .addr:first-child{padding-top:0}
-.addr .k{flex:none;width:140px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.1rem;color:var(--gold-soft)}
-.addr .v{font-size:.98rem;color:#d6ccbb;font-weight:300}
+.addr .k{flex:none;width:120px;font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.addr .v{font-size:.96rem;color:rgba(255,255,255,.86);font-weight:400}
 
 /* CONTACT */
-#contact{background:radial-gradient(70% 120% at 85% 0%,rgba(169,133,69,.08),transparent 55%),var(--ivory)}
-.contact-card{background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow-lg);display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
-.cc-left{padding:66px 56px;background:linear-gradient(160deg,var(--navy),var(--navy-2));color:#fff;position:relative}
-.cc-left::before{content:"";position:absolute;inset:16px;border:1px solid rgba(216,191,142,.28);pointer-events:none}
-.cc-left .eyebrow em{color:var(--gold-soft)}
-.cc-left .eyebrow::before{background:var(--gold)}
-.cc-left h2{font-family:"Noto Serif KR",serif;font-size:2.1rem;font-weight:600;letter-spacing:-.01em;margin-bottom:18px;line-height:1.4}
-.cc-left h2 .thin{font-weight:400}
-.cc-left p{color:#bcd0e4;font-size:1rem;margin-bottom:38px;font-weight:300;line-height:1.8}
-.cc-phone{display:block;margin-bottom:22px}
-.cc-phone span{font-family:"Cormorant Garamond";font-style:italic;font-size:.95rem;color:#8fb4dc}
-.cc-phone b{font-family:"Cormorant Garamond";font-size:2.6rem;font-weight:600;color:#fff;display:block;line-height:1.1}
-.cc-phone.sub b{font-size:1.6rem;color:var(--gold-soft)}
-.cc-right{padding:60px 54px}
-.cc-right h3{font-family:"Noto Serif KR",serif;font-size:1.4rem;font-weight:600;color:var(--navy);margin-bottom:7px}
-.cc-right .cr-note{font-size:.92rem;color:var(--metal);margin-bottom:30px;font-weight:300}
-.field{margin-bottom:19px}
-.field label{display:block;font-size:.82rem;font-weight:600;color:var(--navy);margin-bottom:8px}
-.field input,.field textarea,.field select{width:100%;padding:15px 16px;border:1px solid var(--frame);font-family:inherit;font-size:.95rem;color:var(--ink);background:var(--ivory);transition:.2s}
-.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(169,133,69,.15);background:#fff}
-.field.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.field.row>div{margin:0}
-.form-submit{width:100%;justify-content:center;margin-top:8px}
-.form-ok{display:none;background:var(--ivory);border:1px solid var(--gold);padding:22px;color:var(--navy);font-weight:500;font-size:.94rem;text-align:center}
+#contact{background:var(--dark-2);color:#fff;text-align:center;padding:clamp(90px,12vw,150px) 0}
+#contact .kicker{justify-content:center}
+#contact h2{font-size:clamp(2.4rem,5.5vw,4.4rem);font-weight:800;letter-spacing:-.045em;line-height:1.02;margin-bottom:24px}
+#contact p{color:rgba(255,255,255,.6);max-width:48ch;margin:0 auto 40px}
+.cta-phones{display:flex;justify-content:center;gap:56px;flex-wrap:wrap;margin-bottom:34px}
+.cta-phones span{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.45);display:block;margin-bottom:6px}
+.cta-phones b{font-family:var(--mono);font-size:2.4rem;font-weight:700;color:#fff;line-height:1}
+.cta-phones b.accent{color:var(--accent)}
+.cta-hours{font-family:var(--mono);font-size:.8rem;letter-spacing:.06em;color:rgba(255,255,255,.4);margin-bottom:32px}
 
 /* FOOTER */
-footer{background:var(--navy-2);color:#93a3b5;padding:78px 0 36px;font-size:.92rem;border-top:1px solid var(--line-d)}
-.foot-top{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:52px;padding-bottom:48px;border-bottom:1px solid rgba(216,191,142,.14)}
-.foot-brand img{height:42px;margin-bottom:22px}
-.foot-brand p{max-width:360px;color:#93a3b5;font-weight:300;line-height:1.8}
-.foot-col h5{color:var(--gold-soft);font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.25rem;margin-bottom:20px;font-weight:500}
-.foot-col a,.foot-col p{display:block;color:#93a3b5;margin-bottom:11px;transition:.2s;font-weight:300}
-.foot-col a:hover{color:var(--gold-soft)}
-.foot-bottom{padding-top:28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:.82rem;color:#5f7085}
-.foot-bottom .corm{font-style:italic;font-size:1.05rem;letter-spacing:.05em;color:var(--gold-soft)}
+footer{background:var(--dark-2);color:rgba(255,255,255,.5);padding:0 0 34px;font-size:.9rem;border-top:1px solid rgba(255,255,255,.1)}
+.foot-top{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:52px;padding:64px 0 46px}
+.foot-brand img{height:36px;margin-bottom:22px;opacity:.95}
+.foot-brand p{max-width:340px;color:rgba(255,255,255,.5);line-height:1.75}
+.foot-col h5{font-family:var(--mono);color:rgba(255,255,255,.45);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:20px}
+.foot-col a,.foot-col p{display:block;color:rgba(255,255,255,.7);margin-bottom:11px;transition:.2s}
+.foot-col a:hover{color:var(--accent)}
+.foot-biz{padding:26px 0;font-family:var(--mono);font-size:.76rem;color:rgba(255,255,255,.38);line-height:2;border-top:1px solid rgba(255,255,255,.1);letter-spacing:.02em}
+.foot-biz b{color:rgba(255,255,255,.6);font-weight:400}
+.foot-bottom{padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-family:var(--mono);font-size:.76rem;color:rgba(255,255,255,.4);letter-spacing:.04em}
+.foot-bottom .links a{margin-left:20px}
+.foot-bottom .links a:hover{color:var(--accent)}
 
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .85s var(--ease),transform .85s var(--ease)}
+/* 플로팅 전화 */
+.callfab{position:fixed;right:24px;bottom:24px;z-index:200;background:var(--accent);color:#fff;width:58px;height:58px;display:grid;place-items:center;box-shadow:0 14px 34px rgba(28,108,168,.44);transition:.3s}
+.callfab:hover{transform:scale(1.06);background:#17588c}
+.callfab svg{width:25px;height:25px}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .reveal.in{opacity:1;transform:none}
 
-@media(max-width:960px){
-  .hero-grid{grid-template-columns:1fr;gap:56px}
-  .frame-shot{max-width:450px;margin:0 auto}
+@media(max-width:1000px){
+  .hero-top{grid-template-columns:1fr;gap:32px;align-items:start}
+  .hero-media{aspect-ratio:16/9}
+  .est-wrap{grid-template-columns:1fr;gap:44px}
+  .green-card{grid-template-columns:1fr}
   .br-cols{grid-template-columns:1fr;gap:44px}
-  .contact-card{grid-template-columns:1fr}
+  .feat-grid{grid-template-columns:1fr 1fr}.feat:nth-child(2){border-right:none}
   .prod-grid{grid-template-columns:1fr 1fr}
   .work-grid{grid-template-columns:1fr 1fr}
+  .rev-grid{grid-template-columns:1fr}
   .proc-list{grid-template-columns:1fr 1fr 1fr}
   .foot-top{grid-template-columns:1fr 1fr}
+  .sec-head.wide{grid-template-columns:1fr}
 }
 @media(max-width:640px){
-  .topbar .r{display:none}
-  .menu,.nav-phone span{display:none}
-  .hamb{display:flex}
-  .menu.open{display:flex;position:absolute;top:86px;left:0;right:0;flex-direction:column;background:var(--paper);border-bottom:1px solid var(--line);padding:22px 32px;gap:18px;box-shadow:var(--shadow)}
+  .menu{display:none}.hamb{display:flex}
+  .menu.open{display:flex;position:absolute;top:78px;left:0;right:0;flex-direction:column;background:var(--paper);border-bottom:1px solid var(--line);padding:22px 34px;gap:18px}
+  .nav-phone{display:none}
   .stat-grid{grid-template-columns:1fr 1fr}
-  .stat:nth-child(n+3){border-top:1px solid var(--line)}
-  .feat-grid,.prod-grid{grid-template-columns:1fr}
+  .feat-grid{grid-template-columns:1fr}.feat{border-right:none}
+  .prod-grid{grid-template-columns:1fr}
   .work-grid{grid-template-columns:1fr 1fr}
+  .est-opts{grid-template-columns:1fr}
   .proc-list{grid-template-columns:1fr 1fr}
-  .step{border-bottom:1px solid var(--line)}
-  .branch-list{grid-template-columns:1fr}
+  .branch-list{grid-template-columns:1fr}.branch:nth-child(even){padding-left:4px}
   .foot-top{grid-template-columns:1fr}
-  .partners .wrap{justify-content:center;text-align:center}
-  .cc-left,.cc-right{padding:44px 30px}
+  .green-l,.green-r,.est-card{padding:36px 26px}
+  .cta-phones{gap:30px}
+  .hero-media .stat-float{padding:16px 20px}.hero-media .stat-float b{font-size:1.6rem}
 }
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.reveal{opacity:1;transform:none;transition:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.reveal{opacity:1;transform:none;transition:none}.hero-media img{animation:none}.mq-track{animation:none}}
 </style>
 </head>
 <body>
-
-<!-- 상단 유틸리티 바 -->
-<div class="topbar">
-  <div class="wrap">
-    <span class="corm">Premium Window Solution &middot; Since KCC Homecc Partner</span>
-    <div class="r">
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 3h3l2 5-2.5 1.5a11 11 0 005.5 5.5L18 15l5 2v3a2 2 0 01-2 2A16 16 0 015 6.5 2 2 0 016.5 3z"/></svg>대표 1533-9350</span>
-      <span>서울 · 경기 · 인천</span>
-    </div>
-  </div>
-</div>
+<div class="progress" id="progress"></div>
 
 <header>
   <div class="wrap nav">
@@ -311,13 +319,14 @@ footer{background:var(--navy-2);color:#93a3b5;padding:78px 0 36px;font-size:.92r
     <nav class="menu" id="menu">
       <a href="#about">회사소개</a>
       <a href="#products">취급제품</a>
+      <a href="#green">지원사업</a>
       <a href="#works">시공사례</a>
-      <a href="#process">시공과정</a>
+      <a href="#faq">FAQ</a>
       <a href="#branches">지사안내</a>
     </nav>
     <div class="nav-cta">
-      <a class="nav-phone" href="tel:1533-9350"><span>Free Estimate</span><b>1533-9350</b></a>
-      <a href="#contact" class="btn btn-gold" style="padding:14px 24px">견적 문의</a>
+      <a class="nav-phone" href="tel:1533-9350">1533-9350</a>
+      <a href="#estimate" class="btn btn-dark" style="padding:12px 22px">무료 견적</a>
       <button class="hamb" id="hamb" aria-label="메뉴"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -325,102 +334,84 @@ footer{background:var(--navy-2);color:#93a3b5;padding:78px 0 36px;font-size:.92r
 
 <!-- HERO -->
 <section class="hero" id="home">
-  <div class="wrap hero-grid">
-    <div class="hero-copy reveal">
-      <div class="eyebrow"><em>Official Partner &middot; KCC Homecc</em></div>
-      <h1><span class="thin">창(窓)이 바뀌면,</span><br><span class="hl">집의 격이 달라집니다.</span></h1>
-      <p class="lead">
-        자체 공장에서 만든 <b>정품 창호</b>를 서울·경기·인천 전 지역
-        <b>당일 시공</b>으로 완성합니다. 상담부터 A/S까지, 눈속임 없는 정직한 시공으로 모십니다.
-      </p>
-      <div class="hero-actions">
-        <a href="#contact" class="btn btn-gold">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 3h3l2 5-2.5 1.5a11 11 0 005.5 5.5L18 15l5 2v3a2 2 0 01-2 2A16 16 0 015 6.5 2 2 0 016.5 3z"/></svg>
-          무료 방문견적 신청
-        </a>
-        <a href="#works" class="btn btn-ghost">시공사례 보기</a>
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="reveal">
+        <span class="kicker">Window Replacement · Seoul · Gyeonggi · Incheon</span>
+        <h1>창(窓)이 바뀌면<br>집이 <span class="accent">달라집니다</span></h1>
       </div>
-      <p class="hero-note">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="var(--gold)" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
-        <b>정품만 사용</b> &nbsp;·&nbsp; 당일 시공 &nbsp;·&nbsp; 사후 A/S 보장
-      </p>
+      <div class="hero-right reveal">
+        <p><b>공식 정식대리점</b>의 정품 창호를 서울·경기·인천 전 지역 <b>당일 시공</b>으로 완성합니다. 상담부터 A/S까지 정직하게 모십니다.</p>
+        <div class="hero-actions">
+          <a href="#estimate" class="btn btn-accent">3초 무료 견적<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#works" class="btn btn-line">시공사례</a>
+        </div>
+      </div>
     </div>
-
-    <div class="frame-shot reveal">
-      <div class="shot">
-        <img src="images/hero-house.jpg" alt="HR윈도우솔루션 시공 주택" />
-        <div class="mullion"></div>
-      </div>
-      <div class="shot-badge">
-        <div class="n corm">181+</div>
-        <p>누적 창호 교체 현장</p>
-      </div>
-      <span class="shot-cap">— 단독주택 창호 시공</span>
+    <div class="hero-media reveal">
+      <img src="images/hero-house.jpg" alt="HR윈도우솔루션 시공 주택" />
+      <span class="tag">KCC Homecc Official Partner</span>
+      <div class="stat-float"><b class="mono">181+</b><span>누적 시공 현장</span></div>
+    </div>
+  </div>
+  <!-- 신뢰 마퀴 -->
+  <div class="marquee">
+    <div class="mq-track">
+      <div class="grp"><span>KCC글라스 홈씨씨 공식 정식대리점</span><span>LX 뷰프레임 공식대리점</span><span>바른샤시 공식대리점</span><span>2025 상반기 KCC 최우수 파트너</span><span>자체 공장 2곳 직접 제작</span><span>누적 시공 181+ 현장</span></div>
+      <div class="grp" aria-hidden="true"><span>KCC글라스 홈씨씨 공식 정식대리점</span><span>LX 뷰프레임 공식대리점</span><span>바른샤시 공식대리점</span><span>2025 상반기 KCC 최우수 파트너</span><span>자체 공장 2곳 직접 제작</span><span>누적 시공 181+ 현장</span></div>
     </div>
   </div>
 </section>
-
-<!-- PARTNERS -->
-<div class="partners">
-  <div class="wrap">
-    <span class="lbl">Official Partner</span>
-    <div class="plist">
-      <span class="pbadge">KCC글라스 홈씨씨</span>
-      <span class="pbadge">LX 뷰프레임</span>
-      <span class="pbadge">바른샤시</span>
-      <span class="pbadge star">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .9-5 4.8 1.3 6.9L12 17.8 5.4 21.1 6.7 14.2 2 9.4l7-.9z"/></svg>
-        2025 상반기 KCC 최우수 파트너
-      </span>
-    </div>
-  </div>
-</div>
 
 <!-- STATS -->
 <div class="stats">
   <div class="wrap">
     <div class="stat-grid">
-      <div class="stat reveal"><div class="num corm">181<sup>+</sup></div><div class="cap">누적 시공 현장</div></div>
-      <div class="stat reveal"><div class="num corm">4</div><div class="cap">수도권 직영 지사</div></div>
-      <div class="stat reveal"><div class="num corm">2</div><div class="cap">자체 생산 공장</div></div>
-      <div class="stat reveal"><div class="num corm">3</div><div class="cap">공식 브랜드 파트너</div></div>
+      <div class="stat reveal"><div class="num">181<sup>+</sup></div><div class="cap">누적 시공 현장</div></div>
+      <div class="stat reveal"><div class="num">4</div><div class="cap">수도권 직영 지사</div></div>
+      <div class="stat reveal"><div class="num">2</div><div class="cap">자체 생산 공장</div></div>
+      <div class="stat reveal"><div class="num">3</div><div class="cap">공식 브랜드 파트너</div></div>
     </div>
   </div>
 </div>
 
+<!-- 견적 위젯 -->
+<section id="estimate">
+  <div class="wrap est-wrap">
+    <div class="est-intro reveal">
+      <span class="kicker light">Free Estimate</span>
+      <h2>3초 만에,<br>맞춤 견적을 <span class="accent">받아보세요</span></h2>
+      <p>몇 가지만 선택하시면 됩니다. 전문 상담원이 확인 후, 방문 실측을 거쳐 정확한 견적을 무료로 안내해 드립니다.</p>
+      <div class="est-call mono"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 3h3l2 5-2.5 1.5a11 11 0 005.5 5.5L18 15l5 2v3a2 2 0 01-2 2A16 16 0 015 6.5 2 2 0 016.5 3z"/></svg>1533-9350</div>
+      <div style="margin-top:8px"><small class="mono" style="font-size:.72rem;letter-spacing:.16em;color:rgba(255,255,255,.4)">평일 09:00–18:00 · 토 09:00–12:00</small></div>
+    </div>
+    <div class="est-card reveal">
+      <div class="est-prog" id="estProg"><i class="on"></i><i></i><i></i><i></i></div>
+      <div id="estBody"></div>
+    </div>
+  </div>
+</section>
+
 <!-- ABOUT -->
 <section id="about">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="eyebrow"><em>About Us</em></div>
-      <h2><span class="thin">싼 창호가 좋은 창호는 아닙니다.</span><br>보이지 않는 곳까지, 정직하게.</h2>
-      <p>자재부터 시공, 사후관리까지 — 눈에 보이지 않는 부속 하나까지 정품으로 채웁니다.</p>
+    <div class="sec-head wide reveal">
+      <div><span class="kicker">Why HR</span><h2>믿고 맡기셔도 <span class="mut">좋은 이유</span></h2></div>
+      <p>정식 대리점이 아닌 곳에서 바꾸면 품질 보증이 어려울 수 있습니다. 자재부터 시공, 사후관리까지 정품으로 정직하게 채웁니다.</p>
     </div>
     <div class="feat-grid">
-      <div class="feat reveal">
-        <span class="fnum corm">01</span>
-        <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg></div>
-        <h3>정품만 사용합니다</h3>
-        <p>KCC글라스·LX·바른샤시 정품 자재만 취급합니다. 롤러·보강대 같은 보이지 않는 부속까지 비품을 섞지 않습니다.</p>
-      </div>
-      <div class="feat reveal">
-        <span class="fnum corm">02</span>
-        <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L4 13h7l-1 9 9-11h-7l1-9z"/></svg></div>
-        <h3>철거부터 마무리까지 당일</h3>
-        <p>전문 시공팀이 철거·설치·마감을 하루 안에 끝냅니다. 현장 여건에 따른 일정은 미리 투명하게 안내드립니다.</p>
-      </div>
-      <div class="feat reveal">
-        <span class="fnum corm">03</span>
-        <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M9 4v16"/></svg></div>
-        <h3>자체 공장 2곳 직접 제작</h3>
-        <p>화성 압출·제조 공장과 창호·유리 제작 공장을 직접 운영해, 중간 마진 없이 합리적인 가격을 만듭니다.</p>
-      </div>
-      <div class="feat reveal">
-        <span class="fnum corm">04</span>
-        <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.5 8.5A9 9 0 103.5 12"/><path d="M3 4v5h5M9 13l2 2 4-4"/></svg></div>
-        <h3>끝까지 책임지는 A/S</h3>
-        <p>시공이 끝이 아닙니다. 제품을 사용하시는 한, 하자와 사후관리를 끝까지 책임지고 보장해 드립니다.</p>
-      </div>
+      <div class="feat reveal"><span class="fnum">01</span>
+        <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>공식 정식대리점 · 정품</h3><p>KCC·LX·바른샤시 공식 정식대리점. 보이지 않는 부속까지 정품만 사용합니다.</p></div>
+      <div class="feat reveal"><span class="fnum">02</span>
+        <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M13 2L4 13h7l-1 9 9-11h-7l1-9z"/></svg></div>
+        <h3>철거부터 마무리 당일</h3><p>전문 시공팀이 철거·설치·마감을 하루 안에 완료합니다.</p></div>
+      <div class="feat reveal"><span class="fnum">03</span>
+        <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M9 4v16"/></svg></div>
+        <h3>자체 공장 2곳 제작</h3><p>화성 압출·제조와 창호·유리 공장을 직접 운영, 합리적 가격을 만듭니다.</p></div>
+      <div class="feat reveal"><span class="fnum">04</span>
+        <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20.5 8.5A9 9 0 103.5 12"/><path d="M3 4v5h5M9 13l2 2 4-4"/></svg></div>
+        <h3>끝까지 책임 A/S</h3><p>제품을 쓰시는 한, 하자와 사후관리를 끝까지 책임집니다.</p></div>
     </div>
   </div>
 </section>
@@ -428,36 +419,48 @@ footer{background:var(--navy-2);color:#93a3b5;padding:78px 0 36px;font-size:.92r
 <!-- PRODUCTS -->
 <section id="products">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="eyebrow"><em>Products</em></div>
-      <h2>취급 제품</h2>
-      <p>단열·방음·기밀 성능이 검증된 국내 대표 브랜드 창호와 욕실 리뉴얼까지, 한 곳에서.</p>
+    <div class="sec-head wide reveal">
+      <div><span class="kicker">Products</span><h2>취급 <span class="mut">제품</span></h2></div>
+      <p>단열·방음·기밀 성능이 검증된 국내 1군 브랜드 창호와 욕실 리뉴얼까지, 한 곳에서.</p>
     </div>
     <div class="prod-grid">
-      <article class="prod reveal">
-        <div class="pimg"><div class="grid-ov"></div><div class="glow"></div><span class="ptag">KCC Homecc</span></div>
-        <div class="pbody"><span class="kicker">Homecc Window</span><h3>KCC 홈씨씨 윈도우</h3>
-          <p>홈씨씨 정품 창호. 신제품 <b>One Vilaz</b>까지 발코니·시스템 창호 전 라인업을 시공합니다.</p>
-          <ul><li>고단열 로이유리</li><li>발코니·이중창</li><li>One Vilaz</li></ul></div>
-      </article>
-      <article class="prod reveal">
-        <div class="pimg"><div class="grid-ov"></div><div class="glow"></div><span class="ptag">LX Viewframe</span></div>
-        <div class="pbody"><span class="kicker">LX Hausys</span><h3>LX 뷰프레임</h3>
-          <p>공식 대리점 시공. 슬림한 프레임과 넓은 유리면으로 채광과 조망을 극대화합니다.</p>
-          <ul><li>슬림 프레임</li><li>와이드 뷰</li><li>고성능 단열</li></ul></div>
-      </article>
-      <article class="prod reveal">
-        <div class="pimg"><div class="grid-ov"></div><div class="glow"></div><span class="ptag">Bareun</span></div>
-        <div class="pbody"><span class="kicker">바른샤시</span><h3>바른샤시</h3>
-          <p>공식 대리점 시공. 합리적인 가격대에서 안정적인 품질을 원하는 현장에 적합합니다.</p>
-          <ul><li>가성비</li><li>아파트 교체</li><li>단독주택</li></ul></div>
-      </article>
-      <article class="prod reveal">
-        <div class="pimg"><div class="grid-ov"></div><div class="glow"></div><span class="ptag">Bath Renewal</span></div>
-        <div class="pbody"><span class="kicker">Homecc Bath</span><h3>욕실 리뉴얼</h3>
-          <p>KCC 홈씨씨 <b>더 뉴이지 바스</b>. 하루 만에 바뀌는 욕실, 창호와 함께 인테리어까지.</p>
-          <ul><li>더 뉴이지 바스</li><li>하루 시공</li><li>인테리어</li></ul></div>
-      </article>
+      <article class="prod reveal"><div class="pimg"><div class="grid-ov"></div><span class="ptag">KCC Homecc</span></div>
+        <div class="pbody"><span class="kickerp">Homecc Window</span><h3>KCC 홈씨씨 윈도우</h3>
+          <p>홈씨씨 정품 창호. 신제품 <b>One Vilaz</b>까지 전 라인업 시공.</p>
+          <ul><li>로이유리</li><li>이중창</li><li>One Vilaz</li></ul></div></article>
+      <article class="prod reveal"><div class="pimg"><div class="grid-ov"></div><span class="ptag">LX Viewframe</span></div>
+        <div class="pbody"><span class="kickerp">LX Hausys</span><h3>LX 뷰프레임</h3>
+          <p>슬림 프레임과 넓은 유리면으로 채광과 조망을 극대화.</p>
+          <ul><li>슬림 프레임</li><li>와이드 뷰</li></ul></div></article>
+      <article class="prod reveal"><div class="pimg"><div class="grid-ov"></div><span class="ptag">Bareun</span></div>
+        <div class="pbody"><span class="kickerp">바른샤시</span><h3>바른샤시</h3>
+          <p>합리적 가격대에서 안정적 품질을 원하는 현장에 적합.</p>
+          <ul><li>가성비</li><li>아파트·주택</li></ul></div></article>
+      <article class="prod reveal"><div class="pimg"><div class="grid-ov"></div><span class="ptag">Bath Renewal</span></div>
+        <div class="pbody"><span class="kickerp">Homecc Bath</span><h3>욕실 리뉴얼</h3>
+          <p>KCC <b>더 뉴이지 바스</b>. 하루 만에 바뀌는 욕실.</p>
+          <ul><li>하루 시공</li><li>인테리어</li></ul></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- 그린리모델링 -->
+<section id="green">
+  <div class="wrap">
+    <div class="green-card reveal">
+      <div class="green-l">
+        <span class="kicker light">Green Remodeling</span>
+        <h2>오래된 창호,<br>부담은 줄이고 바꾸세요</h2>
+        <p>노후 창호는 냉·난방비의 가장 큰 원인입니다. 정부 <b>그린리모델링 이자지원 사업</b>을 활용하면 교체 비용 부담을 크게 낮출 수 있습니다.</p>
+        <p>HR윈도우솔루션이 대상 여부 확인부터 신청 절차, 시공까지 함께 도와드립니다.</p>
+        <p class="note">※ 지원 대상·한도·이자 조건은 사업 연도와 지자체 정책에 따라 달라질 수 있어, 상담 시 최신 기준으로 안내드립니다.</p>
+      </div>
+      <div class="green-r">
+        <div class="green-pt"><span class="gi">01</span><div><h4>냉·난방비 절감</h4><p>고단열 창호로 에너지 손실을 줄여 관리비를 낮춥니다.</p></div></div>
+        <div class="green-pt"><span class="gi">02</span><div><h4>이자지원 활용</h4><p>정부 지원 사업으로 초기 비용 부담을 완화합니다.</p></div></div>
+        <div class="green-pt"><span class="gi">03</span><div><h4>신청부터 시공까지</h4><p>복잡한 절차, 전담 상담으로 처음부터 끝까지 도와드립니다.</p></div></div>
+        <a href="#estimate" class="btn btn-dark" style="align-self:flex-start;margin-top:4px">지원 가능 여부 상담<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
     </div>
   </div>
 </section>
@@ -465,70 +468,77 @@ footer{background:var(--navy-2);color:#93a3b5;padding:78px 0 36px;font-size:.92r
 <!-- WORKS -->
 <section id="works">
   <div class="wrap">
-    <div class="works-top reveal">
-      <div class="sec-head" style="margin-bottom:0">
-        <div class="eyebrow"><em>Portfolio</em></div>
-        <h2>시공 현장</h2>
-        <p>서울·경기·인천 아파트와 단독주택에서 완성한 실제 창호 교체 현장입니다.</p>
-      </div>
-      <a href="https://blog.naver.com/doochi7" target="_blank" rel="noopener" class="btn btn-ghost-d">
-        블로그에서 더 보기 (181+)
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg>
-      </a>
+    <div class="sec-head wide reveal">
+      <div><span class="kicker light">Portfolio</span><h2>시공 <span class="mut">현장</span></h2></div>
+      <a href="https://blog.naver.com/doochi7" target="_blank" rel="noopener" class="btn btn-line-l">블로그에서 더 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
     </div>
     <div class="work-grid">
-      <a class="work reveal" href="https://blog.naver.com/doochi7" target="_blank" rel="noopener">
-        <img class="wbg" src="images/work-1.jpg" alt="노원구 공릉동 창호 교체" loading="lazy" /><div class="wgrid"></div><div class="wshade"></div>
-        <div class="wtxt"><span class="region">노원구 공릉동</span><b>나홀로 아파트 창호 교체</b></div>
-      </a>
-      <a class="work reveal" href="https://blog.naver.com/doochi7" target="_blank" rel="noopener">
-        <img class="wbg" src="images/work-2.jpg" alt="경기 일산 정발산동 창호 교체" loading="lazy" /><div class="wgrid"></div><div class="wshade"></div>
-        <div class="wtxt"><span class="region">경기 일산 정발산동</span><b>단독주택 · KCC 완성창</b></div>
-      </a>
-      <a class="work reveal" href="https://blog.naver.com/doochi7" target="_blank" rel="noopener">
-        <img class="wbg" src="images/work-3.jpg" alt="강서구 염창동 창호 교체" loading="lazy" /><div class="wgrid"></div><div class="wshade"></div>
-        <div class="wtxt"><span class="region">강서구 염창동</span><b>벽산늘푸른 · KCC 프리미엄</b></div>
-      </a>
-      <a class="work reveal" href="https://blog.naver.com/doochi7" target="_blank" rel="noopener">
-        <img class="wbg" src="images/work-4.jpg" alt="강동구 천호동 창호 교체" loading="lazy" /><div class="wgrid"></div><div class="wshade"></div>
-        <div class="wtxt"><span class="region">강동구 천호동</span><b>동아하이빌 창호 교체</b></div>
-      </a>
-      <a class="work reveal" href="https://blog.naver.com/doochi7" target="_blank" rel="noopener">
-        <img class="wbg" src="images/work-5.jpg" alt="안양 관양동 창호 교체" loading="lazy" /><div class="wgrid"></div><div class="wshade"></div>
-        <div class="wtxt"><span class="region">안양 관양동</span><b>한가람삼성 아파트 창호 교체</b></div>
-      </a>
-      <a class="work reveal" href="https://blog.naver.com/doochi7" target="_blank" rel="noopener">
-        <img class="wbg" src="images/work-6.jpg" alt="인천 당하지구 창호 교체" loading="lazy" /><div class="wgrid"></div><div class="wshade"></div>
-        <div class="wtxt"><span class="region">인천 당하지구</span><b>영남탑스빌 창호 교체</b></div>
-      </a>
-      <a class="work reveal" href="https://blog.naver.com/doochi7" target="_blank" rel="noopener">
-        <img class="wbg" src="images/work-7.jpg" alt="남양주 화도읍 창호 교체" loading="lazy" /><div class="wgrid"></div><div class="wshade"></div>
-        <div class="wtxt"><span class="region">남양주 화도읍</span><b>창현리 영남탑스빌 창호 교체</b></div>
-      </a>
-      <a class="work reveal" href="https://blog.naver.com/doochi7" target="_blank" rel="noopener">
-        <img class="wbg" src="images/work-8.jpg" alt="영등포구 창호 교체" loading="lazy" /><div class="wgrid"></div><div class="wshade"></div>
-        <div class="wtxt"><span class="region">영등포구</span><b>아파트 창호 교체 현장</b></div>
-      </a>
+      <a class="work reveal" href="https://blog.naver.com/doochi7" target="_blank" rel="noopener"><img class="wbg" src="images/work-1.jpg" alt="노원구 공릉동 창호 교체" loading="lazy" /><div class="wshade"></div><span class="arw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></span><div class="wtxt"><span class="region">노원구 공릉동</span><b>나홀로 아파트 창호 교체</b></div></a>
+      <a class="work reveal" href="https://blog.naver.com/doochi7" target="_blank" rel="noopener"><img class="wbg" src="images/work-2.jpg" alt="경기 일산 정발산동 창호 교체" loading="lazy" /><div class="wshade"></div><span class="arw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></span><div class="wtxt"><span class="region">경기 일산 정발산동</span><b>단독주택 · KCC 완성창</b></div></a>
+      <a class="work reveal" href="https://blog.naver.com/doochi7" target="_blank" rel="noopener"><img class="wbg" src="images/work-3.jpg" alt="강서구 염창동 창호 교체" loading="lazy" /><div class="wshade"></div><span class="arw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></span><div class="wtxt"><span class="region">강서구 염창동</span><b>벽산늘푸른 · KCC 프리미엄</b></div></a>
+      <a class="work reveal" href="https://blog.naver.com/doochi7" target="_blank" rel="noopener"><img class="wbg" src="images/work-4.jpg" alt="강동구 천호동 창호 교체" loading="lazy" /><div class="wshade"></div><span class="arw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></span><div class="wtxt"><span class="region">강동구 천호동</span><b>동아하이빌 창호 교체</b></div></a>
+      <a class="work reveal" href="https://blog.naver.com/doochi7" target="_blank" rel="noopener"><img class="wbg" src="images/work-5.jpg" alt="안양 관양동 창호 교체" loading="lazy" /><div class="wshade"></div><span class="arw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></span><div class="wtxt"><span class="region">안양 관양동</span><b>한가람삼성 아파트 창호 교체</b></div></a>
+      <a class="work reveal" href="https://blog.naver.com/doochi7" target="_blank" rel="noopener"><img class="wbg" src="images/work-6.jpg" alt="인천 당하지구 창호 교체" loading="lazy" /><div class="wshade"></div><span class="arw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></span><div class="wtxt"><span class="region">인천 당하지구</span><b>영남탑스빌 창호 교체</b></div></a>
+      <a class="work reveal" href="https://blog.naver.com/doochi7" target="_blank" rel="noopener"><img class="wbg" src="images/work-7.jpg" alt="남양주 화도읍 창호 교체" loading="lazy" /><div class="wshade"></div><span class="arw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></span><div class="wtxt"><span class="region">남양주 화도읍</span><b>창현리 영남탑스빌 창호 교체</b></div></a>
+      <a class="work reveal" href="https://blog.naver.com/doochi7" target="_blank" rel="noopener"><img class="wbg" src="images/work-8.jpg" alt="영등포구 창호 교체" loading="lazy" /><div class="wshade"></div><span class="arw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></span><div class="wtxt"><span class="region">영등포구</span><b>아파트 창호 교체 현장</b></div></a>
     </div>
-    <div class="works-cta reveal"><a href="#contact" class="btn btn-gold">우리 집도 견적 받아보기</a></div>
+    <div class="works-cta reveal"><a href="#estimate" class="btn btn-accent">우리 집도 견적 받기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </div>
+</section>
+
+<!-- 후기 -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="kicker">Reviews</span><h2>고객 <span class="mut">후기</span></h2>
+      <p>실제 시공을 맡겨주신 고객님들의 이야기입니다.</p></div>
+    <div class="rev-grid">
+      <div class="rev reveal"><div class="stars mono">★★★★★</div>
+        <p class="quote">“오래된 이중창을 바꿨는데 외풍이 확실히 줄었어요. 하루 만에 끝나고 마무리 청소까지 깔끔했습니다.”</p>
+        <div class="who"><span class="av mono">K</span><div><b>김○○ 고객님</b><small>노원구 · 아파트</small></div></div></div>
+      <div class="rev reveal"><div class="stars mono">★★★★★</div>
+        <p class="quote">“정품 KCC로 견적이 투명했고, 과장 없이 설명해주셔서 믿음이 갔습니다. 단열이 확실히 좋아졌어요.”</p>
+        <div class="who"><span class="av mono">L</span><div><b>이○○ 고객님</b><small>일산 · 단독주택</small></div></div></div>
+      <div class="rev reveal"><div class="stars mono">★★★★★</div>
+        <p class="quote">“상담부터 시공까지 친절하셨고, A/S도 바로 대응해주셨어요. 주변에 추천했습니다.”</p>
+        <div class="who"><span class="av mono">P</span><div><b>박○○ 고객님</b><small>인천 · 아파트</small></div></div></div>
+    </div>
+    <p class="rev-note">더 많은 실제 시공 후기는 <a href="https://blog.naver.com/doochi7" target="_blank" rel="noopener">네이버 블로그 →</a> 에서 확인하실 수 있습니다.</p>
   </div>
 </section>
 
 <!-- PROCESS -->
 <section id="process">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="eyebrow"><em>Process</em></div>
-      <h2>시공 과정</h2>
-      <p>상담 신청부터 사후 A/S까지, 여섯 단계로 투명하게 진행됩니다.</p>
-    </div>
+    <div class="sec-head reveal"><span class="kicker">Process</span><h2>시공 <span class="mut">과정</span></h2>
+      <p>상담 신청부터 사후 A/S까지, 여섯 단계로 투명하게 진행됩니다.</p></div>
     <div class="proc-list">
-      <div class="step reveal"><div class="sn corm">Ⅰ</div><h4>상담 신청</h4><p>전화 또는 온라인으로 상담을 신청합니다.</p></div>
-      <div class="step reveal"><div class="sn corm">Ⅱ</div><h4>방문 견적</h4><p>현장을 방문해 실측하고 무료 견적을 드립니다.</p></div>
-      <div class="step reveal"><div class="sn corm">Ⅲ</div><h4>계약·제작</h4><p>확정 후 자체 공장에서 정품 창호를 제작합니다.</p></div>
-      <div class="step reveal"><div class="sn corm">Ⅳ</div><h4>기존 철거</h4><p>전문팀이 기존 창호를 안전하게 철거합니다.</p></div>
-      <div class="step reveal"><div class="sn corm">Ⅴ</div><h4>설치 시공</h4><p>설치·실리콘 마감까지 당일 완성합니다.</p></div>
-      <div class="step reveal"><div class="sn corm">Ⅵ</div><h4>마무리·A/S</h4><p>청소·검수 후 사후 A/S를 보장합니다.</p></div>
+      <div class="step reveal"><div class="sn">STEP 01</div><h4>상담 신청</h4><p>전화·온라인으로 상담을 신청합니다.</p></div>
+      <div class="step reveal"><div class="sn">STEP 02</div><h4>방문 견적</h4><p>현장 실측 후 무료 견적을 드립니다.</p></div>
+      <div class="step reveal"><div class="sn">STEP 03</div><h4>계약·제작</h4><p>자체 공장에서 정품 창호를 제작합니다.</p></div>
+      <div class="step reveal"><div class="sn">STEP 04</div><h4>기존 철거</h4><p>기존 창호를 안전하게 철거합니다.</p></div>
+      <div class="step reveal"><div class="sn">STEP 05</div><h4>설치 시공</h4><p>설치·실리콘 마감까지 당일 완성.</p></div>
+      <div class="step reveal"><div class="sn">STEP 06</div><h4>마무리·A/S</h4><p>청소·검수 후 사후 A/S 보장.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="kicker">FAQ</span><h2>자주 묻는 <span class="mut">질문</span></h2></div>
+    <div class="faq-list reveal">
+      <details class="faq-item"><summary><span class="q">Q1</span>창호 교체 비용은 어떻게 정해지나요?<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <div class="a">평형과 창 개수, 제품·유리 사양, 층수(양중), 래핑 여부 등에 따라 달라집니다. <b>방문 실측 후 정확한 견적을 무료로</b> 드리며, 과장 없이 투명하게 안내드립니다.</div></details>
+      <details class="faq-item"><summary><span class="q">Q2</span>시공은 얼마나 걸리나요?<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <div class="a">대부분의 현장은 <b>하루 안에</b> 철거·설치·마감까지 완료됩니다. 세대 규모나 현장 여건에 따라 달라질 수 있어 상담 시 미리 안내드립니다.</div></details>
+      <details class="faq-item"><summary><span class="q">Q3</span>정품이 맞나요? 어떤 브랜드를 쓰나요?<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <div class="a">HR윈도우솔루션은 <b>KCC글라스 홈씨씨·LX 뷰프레임·바른샤시 공식 정식대리점</b>입니다. 정식 대리점이 아닌 곳에서는 품질 보증이 어려울 수 있습니다. 저희는 정품 자재만 사용합니다.</div></details>
+      <details class="faq-item"><summary><span class="q">Q4</span>시공 중 먼지나 소음은 괜찮을까요?<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <div class="a">철거 시 <b>보양 작업</b>을 철저히 하고, 시공 후 <b>마무리 청소</b>까지 진행합니다. 이웃 세대 안내도 함께 도와드립니다.</div></details>
+      <details class="faq-item"><summary><span class="q">Q5</span>A/S는 어떻게 되나요?<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <div class="a">시공 후에도 하자와 사후관리를 <b>끝까지 책임</b>집니다. 구체적인 보증 기준은 제품과 시공 내용에 따라 상담 시 안내드립니다.</div></details>
+      <details class="faq-item"><summary><span class="q">Q6</span>정부 지원(그린리모델링)도 받을 수 있나요?<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <div class="a">조건에 따라 <b>그린리모델링 이자지원 사업</b> 등을 활용해 비용 부담을 낮출 수 있습니다. 대상 여부 확인부터 신청까지 도와드리니 편하게 문의해 주세요.</div></details>
     </div>
   </div>
 </section>
@@ -536,24 +546,21 @@ footer{background:var(--navy-2);color:#93a3b5;padding:78px 0 36px;font-size:.92r
 <!-- BRANCHES -->
 <section id="branches">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="eyebrow"><em>Branches &amp; Location</em></div>
-      <h2>지사 안내 · 오시는 길</h2>
-      <p>수도권 4개 직영 지사와 자체 공장으로 빠르게 찾아뵙습니다.</p>
-    </div>
+    <div class="sec-head reveal"><span class="kicker light">Branches &amp; Location</span><h2>지사 안내 · <span class="mut">오시는 길</span></h2>
+      <p>수도권 4개 직영 지사와 자체 공장으로 빠르게 찾아뵙습니다.</p></div>
     <div class="br-cols">
       <div class="branch-list reveal">
-        <div class="branch"><div class="bt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.3 7-12a7 7 0 00-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>서울남부지사</div><div class="bp corm">1533-9350</div></div>
-        <div class="branch"><div class="bt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.3 7-12a7 7 0 00-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>서울북부·경기북부지사</div><div class="bp corm">1533-9350</div></div>
-        <div class="branch"><div class="bt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.3 7-12a7 7 0 00-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>경기남부지사</div><div class="bp corm">1533-9350</div></div>
-        <div class="branch"><div class="bt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.3 7-12a7 7 0 00-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>인천지사</div><div class="bp corm">1688-9452</div></div>
+        <div class="branch"><div class="bt">서울남부지사</div><div class="bp">1533-9350</div></div>
+        <div class="branch"><div class="bt">서울북부·경기북부</div><div class="bp">1533-9350</div></div>
+        <div class="branch"><div class="bt">경기남부지사</div><div class="bp">1533-9350</div></div>
+        <div class="branch"><div class="bt">인천지사</div><div class="bp">1688-9452</div></div>
       </div>
       <div class="addr-block reveal">
-        <div class="addr"><span class="k corm">본사</span><span class="v">서울시 양천구 목동동로 222-13, 2F</span></div>
-        <div class="addr"><span class="k corm">홍보관</span><span class="v">경기도 김포시 양촌읍 누산리 460-12, 2F</span></div>
-        <div class="addr"><span class="k corm">제1공장</span><span class="v">경기도 화성시 마도면 청원산단3길 43 &nbsp;<em style="color:var(--metal-d);font-style:normal">(압출·제조)</em></span></div>
-        <div class="addr"><span class="k corm">제2공장</span><span class="v">경기도 화성시 남양읍 북양리 400-6 &nbsp;<em style="color:var(--metal-d);font-style:normal">(창호·유리)</em></span></div>
-        <div class="addr"><span class="k corm">대표번호</span><span class="v corm" style="font-weight:600;font-size:1.2rem;color:var(--gold-soft)">1533-9350 · 02-6338-0955 · 010-6561-3191</span></div>
+        <div class="addr"><span class="k">본사</span><span class="v">서울시 양천구 목동동로 222-13, 2F</span></div>
+        <div class="addr"><span class="k">홍보관</span><span class="v">경기도 김포시 양촌읍 누산리 460-12, 2F</span></div>
+        <div class="addr"><span class="k">제1공장</span><span class="v">경기도 화성시 마도면 청원산단3길 43 (압출·제조)</span></div>
+        <div class="addr"><span class="k">제2공장</span><span class="v">경기도 화성시 남양읍 북양리 400-6 (창호·유리)</span></div>
+        <div class="addr"><span class="k">대표번호</span><span class="v mono">1533-9350 · 02-6338-0955 · 010-6561-3191</span></div>
       </div>
     </div>
   </div>
@@ -562,28 +569,16 @@ footer{background:var(--navy-2);color:#93a3b5;padding:78px 0 36px;font-size:.92r
 <!-- CONTACT -->
 <section id="contact">
   <div class="wrap">
-    <div class="contact-card reveal">
-      <div class="cc-left">
-        <div class="eyebrow"><em>Free Estimate</em></div>
-        <h2><span class="thin">무료 방문견적,</span><br>지금 신청하세요.</h2>
-        <p>서울·경기·인천 전 지역 방문 실측 후 정확한 견적을 무료로 드립니다. 강요 없는 정직한 상담을 약속드립니다.</p>
-        <a class="cc-phone" href="tel:1533-9350"><span>대표 전화</span><b>1533-9350</b></a>
-        <a class="cc-phone sub" href="tel:1688-9452"><span>인천지사</span><b>1688-9452</b></a>
+    <div class="reveal">
+      <span class="kicker light">Contact Us</span>
+      <h2>지금 바로,<br>무료로 상담받으세요</h2>
+      <p>방문 실측 후 정확한 견적을 무료로 드립니다. 궁금한 점은 무엇이든 편하게 물어보세요.</p>
+      <div class="cta-phones">
+        <a href="tel:1533-9350"><span>대표 전화</span><b>1533-9350</b></a>
+        <a href="tel:1688-9452"><span>인천지사</span><b class="accent">1688-9452</b></a>
       </div>
-      <div class="cc-right">
-        <h3>온라인 상담 신청</h3>
-        <p class="cr-note">아래 내용을 남겨주시면 담당자가 빠르게 연락드립니다.</p>
-        <form id="lead-form">
-          <div class="field"><label for="lf-name">성함</label><input id="lf-name" name="name" type="text" placeholder="홍길동" required /></div>
-          <div class="field row">
-            <div><label for="lf-phone">연락처</label><input id="lf-phone" name="phone" type="tel" placeholder="010-0000-0000" required /></div>
-            <div><label for="lf-region">지역</label><select id="lf-region" name="region"><option value="">선택</option><option>서울</option><option>경기북부</option><option>경기남부</option><option>인천</option><option>기타</option></select></div>
-          </div>
-          <div class="field"><label for="lf-msg">문의 내용</label><textarea id="lf-msg" name="msg" rows="3" placeholder="예) 32평 아파트 거실·안방 창호 교체 문의합니다."></textarea></div>
-          <button type="submit" class="btn btn-gold form-submit">상담 신청하기</button>
-        </form>
-        <div class="form-ok" id="form-ok">✓ 신청이 준비되었습니다. 바로 상담하시려면 <a href="tel:1533-9350" style="color:var(--gold);font-weight:700">1533-9350</a> 으로 연락 주세요.</div>
-      </div>
+      <div class="cta-hours">평일 09:00–18:00 · 토 09:00–12:00 · 일·공휴일 휴무</div>
+      <a href="#estimate" class="btn btn-accent">3초 무료 견적받기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
 </section>
@@ -594,37 +589,86 @@ footer{background:var(--navy-2);color:#93a3b5;padding:78px 0 36px;font-size:.92r
     <div class="foot-top">
       <div class="foot-brand">
         <img src="images/logo-light.png" alt="HR Window Solution" />
-        <p>KCC글라스 홈씨씨·LX 뷰프레임·바른샤시 공식파트너.<br>정품 창호와 정직한 시공으로 새집처럼 완성합니다.</p>
+        <p>KCC글라스 홈씨씨·LX 뷰프레임·바른샤시 공식 정식대리점. 정품 창호와 정직한 시공으로 완성합니다.</p>
       </div>
-      <div class="foot-col">
-        <h5>Contact</h5>
+      <div class="foot-col"><h5>Contact</h5>
         <a href="tel:1533-9350">대표 1533-9350</a>
         <a href="tel:02-6338-0955">02-6338-0955</a>
         <a href="tel:1688-9452">인천지사 1688-9452</a>
         <a href="https://blog.naver.com/doochi7" target="_blank" rel="noopener">네이버 블로그 →</a>
       </div>
-      <div class="foot-col">
-        <h5>Location</h5>
+      <div class="foot-col"><h5>Location</h5>
         <p>본사 · 서울 양천구 목동동로 222-13</p>
         <p>홍보관 · 김포 양촌읍 누산리 460-12</p>
         <p>제1·2공장 · 경기 화성시</p>
       </div>
     </div>
+    <div class="foot-biz">
+      (주)HR윈도우솔루션 &nbsp;|&nbsp; 대표 <b>○○○</b> &nbsp;|&nbsp; 사업자등록번호 <b>000-00-00000</b> &nbsp;|&nbsp; 대표번호 1533-9350<br>
+      본사 서울특별시 양천구 목동동로 222-13, 2F &nbsp;|&nbsp; E-mail <b>example@hrwindow.co.kr</b>
+    </div>
     <div class="foot-bottom">
-      <span>© 2026 (주)HR윈도우솔루션. All rights reserved.</span>
-      <span class="corm">Seoul · Gyeonggi · Incheon</span>
+      <span>© 2026 HR WINDOW SOLUTION</span>
+      <span class="links"><a href="#">개인정보처리방침</a><a href="#">이용약관</a></span>
     </div>
   </div>
 </footer>
+
+<a class="callfab" href="tel:1533-9350" aria-label="전화 상담"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 3h3l2 5-2.5 1.5a11 11 0 005.5 5.5L18 15l5 2v3a2 2 0 01-2 2A16 16 0 015 6.5 2 2 0 016.5 3z"/></svg></a>
 
 <script>
 const hamb=document.getElementById('hamb'),menu=document.getElementById('menu');
 hamb.addEventListener('click',()=>menu.classList.toggle('open'));
 menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
-const io=new IntersectionObserver((es)=>{es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),(i%4)*80);io.unobserve(e.target);}});},{threshold:.13});
+
+// 스크롤 진행바
+const prog=document.getElementById('progress');
+addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight);prog.style.width=(p*100)+'%';},{passive:true});
+
+// 리빌
+const io=new IntersectionObserver((es)=>{es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),(i%4)*70);io.unobserve(e.target);}});},{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-const form=document.getElementById('lead-form'),ok=document.getElementById('form-ok');
-form.addEventListener('submit',(ev)=>{ev.preventDefault();form.style.display='none';ok.style.display='block';});
+
+// 3초 견적 위젯
+const estBody=document.getElementById('estBody'),estProg=document.getElementById('estProg');
+const answers={지역:'',주거형태:'',규모:'',성함:'',연락처:''};let stepIdx=0;
+const steps=[
+  {key:'지역',label:'STEP 01',q:'어느 지역에 살고 계신가요?',opts:['서울','경기 북부','경기 남부','인천']},
+  {key:'주거형태',label:'STEP 02',q:'주거 형태를 선택해 주세요.',opts:['아파트','빌라·연립','단독주택','상가·기타']},
+  {key:'규모',label:'STEP 03',q:'교체 범위(평형)를 선택해 주세요.',opts:['~20평대','20~30평대','30~40평대','40평대 이상']},
+];
+function setProg(){[...estProg.children].forEach((i,idx)=>i.classList.toggle('on',idx<=stepIdx));}
+function renderStep(){
+  setProg();
+  if(stepIdx<steps.length){
+    const s=steps[stepIdx];
+    estBody.innerHTML=`<div class="est-step-label">${s.label}</div><div class="est-q">${s.q}</div>
+      <div class="est-opts">${s.opts.map(o=>`<button class="est-opt" data-v="${o}"><span class="dot"></span>${o}</button>`).join('')}</div>
+      <div class="est-nav">${stepIdx>0?'<button class="est-back">← 이전</button>':''}</div>`;
+    estBody.querySelectorAll('.est-opt').forEach(b=>b.addEventListener('click',()=>{answers[steps[stepIdx].key]=b.dataset.v;stepIdx++;renderStep();}));
+    const bk=estBody.querySelector('.est-back');if(bk)bk.addEventListener('click',()=>{stepIdx--;renderStep();});
+  }else if(stepIdx===steps.length){
+    setProg();
+    estBody.innerHTML=`<div class="est-step-label">STEP 04</div><div class="est-q">연락처를 남겨주시면 상담드립니다.</div>
+      <div class="est-summary">선택 내용 · <b>${answers.지역} / ${answers.주거형태} / ${answers.규모}</b></div>
+      <div class="est-field"><label>성함</label><input id="e-name" type="text" placeholder="홍길동" /></div>
+      <div class="est-field"><label>연락처</label><input id="e-phone" type="tel" placeholder="010-0000-0000" /></div>
+      <div class="est-nav"><button class="btn btn-accent" id="e-submit" style="flex:1;justify-content:center">맞춤 견적 신청하기</button><button class="est-back">← 이전</button></div>`;
+    estBody.querySelector('.est-back').addEventListener('click',()=>{stepIdx--;renderStep();});
+    estBody.querySelector('#e-submit').addEventListener('click',()=>{
+      const nm=estBody.querySelector('#e-name').value.trim(),ph=estBody.querySelector('#e-phone').value.trim();
+      if(!nm||!ph){alert('성함과 연락처를 입력해 주세요.');return;}
+      answers.성함=nm;answers.연락처=ph;stepIdx++;renderStep();
+      /* ※ 실제 접수 미연결. Google Apps Script 웹훅으로 answers를 구글시트에 저장 가능 */
+    });
+  }else{
+    [...estProg.children].forEach(i=>i.classList.add('on'));
+    estBody.innerHTML=`<div class="est-done"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></div>
+      <h3>견적 신청이 준비되었습니다</h3><p>${answers.성함}님, 감사합니다.<br>더 빠른 상담을 원하시면 지금 전화 주세요.</p>
+      <a href="tel:1533-9350" class="btn btn-dark" style="justify-content:center">전화 상담 1533-9350</a></div>`;
+  }
+}
+renderStep();
 </script>
 </body>
 </html>
